@@ -30,7 +30,7 @@ export default function Home() {
   }, [setPageFromUrl]);
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-x-hidden" style={{ background: "oklch(0.985 0.006 70)" }}>
+    <div className="min-h-screen flex flex-col relative" style={{ background: "oklch(0.985 0.006 70)" }}>
       <AmbientBackground />
       <div className="relative flex flex-col min-h-screen" style={{ zIndex: 10, background: "transparent" }}>
         <Header />

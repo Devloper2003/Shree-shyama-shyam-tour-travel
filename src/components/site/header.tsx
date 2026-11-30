@@ -41,12 +41,14 @@ export function Header() {
   };
 
   return (
+    <>
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 w-full transition-all duration-300 ${
         scrolled
           ? "bg-background/95 backdrop-blur shadow-md border-b border-border"
           : "bg-background/90 backdrop-blur-sm border-b border-transparent"
       }`}
+      style={{ zIndex: 50 }}
     >
       <div className="container mx-auto max-w-7xl px-3 sm:px-4 lg:px-8">
         <div className="flex h-16 sm:h-20 items-center justify-between gap-2">
@@ -129,10 +131,16 @@ export function Header() {
           </div>
         </div>
       </div>
+    </header>
 
-      {/* Mobile drawer — full screen overlay */}
+      {/* Mobile drawer — rendered OUTSIDE header to avoid overflow clipping */}
       {open && (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          style={{ zIndex: 9999 }}
+        >
           <div
             className="absolute inset-0 bg-black/50"
             onClick={() => setOpen(false)}
@@ -194,6 +202,6 @@ export function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
