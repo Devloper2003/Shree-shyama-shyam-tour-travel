@@ -30,11 +30,11 @@ export default function Home() {
   }, [setPageFromUrl]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background relative">
+    <div className="min-h-screen flex flex-col relative overflow-x-hidden" style={{ background: "oklch(0.985 0.006 70)" }}>
       <AmbientBackground />
-      <div className="relative z-10 flex flex-col min-h-screen">
+      <div className="relative flex flex-col min-h-screen" style={{ zIndex: 10, background: "transparent" }}>
         <Header />
-        <main className="flex-1">
+        <main className="flex-1 relative" style={{ background: "transparent" }}>
           {currentPage === "home" && <HomePage />}
           {currentPage === "package" && <PackagePage />}
           {currentPage === "services" && <ServicesPage />}

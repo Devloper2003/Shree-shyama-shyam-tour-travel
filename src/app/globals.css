@@ -144,6 +144,8 @@
     -moz-osx-font-smoothing: grayscale;
     /* Prevent text size adjustment on orientation change */
     -webkit-text-size-adjust: 100%;
+    /* Allow ambient background to show through content */
+    background: transparent;
     /* Better tap highlight on mobile */
     -webkit-tap-highlight-color: transparent;
   }

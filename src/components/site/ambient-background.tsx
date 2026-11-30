@@ -1,24 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 /**
  * ============================================================================
  *  AMBIENT BACKGROUND — Vrindavan-themed animated decorations
  * ============================================================================
  *
- * Adds floating, interactive spiritual elements over the white background:
+ * Floating spiritual elements over the white background:
  *  - Floating flute (bansuri) outlines
  *  - Peacock feathers drifting
  *  - Lotus petals falling
  *  - Om symbols fading in/out
  *  - Diya (lamp) glow dots
- *  - Subtle music wave ripples
  *
- * All pure CSS/SVG — no external assets, no performance hit.
- * Elements are positioned absolute, pointer-events: none (don't block UI).
- * Respects prefers-reduced-motion.
+ * Pure CSS/SVG, pointer-events:none, respects prefers-reduced-motion.
  * ============================================================================
  */
 
@@ -40,52 +37,54 @@ export function AmbientBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none overflow-hidden z-0"
-      style={{ pointerEvents: "none" }}
+      className="fixed inset-0 pointer-events-none overflow-hidden"
+      style={{ pointerEvents: "none", zIndex: 1 }}
     >
-      {/* Soft radial gradient tint behind everything */}
+      {/* Soft radial gradient tint — warm saffron glow */}
       <div
-        className="absolute inset-0 opacity-40"
+        className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 20% 10%, rgba(217,119,6,0.06), transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(180,83,9,0.05), transparent 50%)",
+            "radial-gradient(ellipse 60% 40% at 15% 8%, rgba(217,119,6,0.12), transparent 60%), radial-gradient(ellipse 50% 40% at 85% 85%, rgba(180,83,9,0.10), transparent 60%), radial-gradient(ellipse 40% 30% at 50% 50%, rgba(251,191,36,0.05), transparent 70%)",
         }}
       />
 
-      {/* Floating flute (bansuri) SVGs */}
-      <FloatingFlute delay={0} duration={22} top="12%" left="8%" />
-      <FloatingFlute delay={4} duration={26} top="68%" left="82%" scale={0.7} />
-      <FloatingFlute delay={8} duration={30} top="40%" left="92%" scale={0.5} />
+      {/* Floating flute (bansuri) SVGs — clearly visible */}
+      <FloatingFlute delay={0} duration={22} top="12%" left="6%" />
+      <FloatingFlute delay={4} duration={26} top="68%" left="88%" scale={0.7} />
+      <FloatingFlute delay={8} duration={30} top="35%" left="92%" scale={0.55} />
 
       {/* Peacock feathers drifting */}
-      <FloatingPeacock delay={2} duration={28} top="20%" left="75%" />
-      <FloatingPeacock delay={6} duration="32" top="75%" left="15%" scale={0.6} />
+      <FloatingPeacock delay={2} duration={28} top="18%" left="80%" />
+      <FloatingPeacock delay={6} duration={32} top="78%" left="12%" scale={0.65} />
 
       {/* Lotus petals falling */}
-      <FallingPetal delay={0} duration={14} left="10%" />
-      <FallingPetal delay={3} duration={18} left="30%" />
-      <FallingPetal delay={7} duration={16} left="55%" />
-      <FallingPetal delay={10} duration={20} left="70%" />
-      <FallingPetal delay={13} duration={15} left="88%" />
+      <FallingPetal delay={0} duration={14} left="8%" />
+      <FallingPetal delay={3} duration={18} left="28%" />
+      <FallingPetal delay={7} duration={16} left="52%" />
+      <FallingPetal delay={10} duration={20} left="72%" />
+      <FallingPetal delay={13} duration={15} left="90%" />
 
-      {/* Om symbols fading in/out */}
-      <FadingOm top="25%" left="50%" delay={0} />
-      <FadingOm top="60%" left="40%" delay={5} />
-      <FadingOm top="85%" left="65%" delay={9} />
+      {/* Om symbols fading in/out — more visible */}
+      <FadingOm top="22%" left="48%" delay={0} />
+      <FadingOm top="58%" left="38%" delay={5} />
+      <FadingOm top="82%" left="62%" delay={9} />
 
-      {/* Diya glow dots — small warm sparkles */}
-      <DiyaGlow top="15%" left="20%" delay={0} />
-      <DiyaGlow top="30%" left="85%" delay={2} />
-      <DiyaGlow top="50%" left="10%" delay={4} />
-      <DiyaGlow top="70%" left="60%" delay={1} />
-      <DiyaGlow top="85%" left="35%" delay={3} />
-      <DiyaGlow top="45%" left="75%" delay={6} />
+      {/* Diya glow dots — warm sparkles */}
+      <DiyaGlow top="15%" left="22%" delay={0} />
+      <DiyaGlow top="28%" left="82%" delay={2} />
+      <DiyaGlow top="48%" left="12%" delay={4} />
+      <DiyaGlow top="68%" left="58%" delay={1} />
+      <DiyaGlow top="84%" left="32%" delay={3} />
+      <DiyaGlow top="42%" left="72%" delay={6} />
+      <DiyaGlow top="10%" left="55%" delay={8} />
+      <DiyaGlow top="90%" left="78%" delay={5} />
     </div>
   );
 }
 
 // ---------------------------------------------------------------------------
-//  Floating Flute (Bansuri) — Krishna's signature instrument
+//  Floating Flute (Bansuri)
 // ---------------------------------------------------------------------------
 function FloatingFlute({
   delay,
@@ -104,9 +103,9 @@ function FloatingFlute({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{
-        opacity: [0, 0.12, 0.08, 0.12, 0],
-        y: [0, -20, 10, -15, 0],
-        rotate: [0, 5, -3, 2, 0],
+        opacity: [0, 0.35, 0.25, 0.35, 0],
+        y: [0, -25, 12, -18, 0],
+        rotate: [0, 6, -4, 3, 0],
       }}
       transition={{
         duration,
@@ -121,37 +120,37 @@ function FloatingFlute({
         transform: `scale(${scale})`,
       }}
     >
-      <svg width="80" height="200" viewBox="0 0 80 200" fill="none">
+      <svg width="70" height="180" viewBox="0 0 70 180" fill="none">
         {/* Bamboo flute body */}
         <rect
-          x="35"
+          x="30"
           y="10"
           width="10"
-          height="180"
+          height="160"
           rx="5"
-          fill="none"
-          stroke="#92400e"
-          strokeWidth="1.5"
-          opacity="0.7"
+          fill="#d97706"
+          fillOpacity="0.08"
+          stroke="#b45309"
+          strokeWidth="1.8"
         />
         {/* Binding rings */}
-        <line x1="35" y1="50" x2="45" y2="50" stroke="#92400e" strokeWidth="1" opacity="0.5" />
-        <line x1="35" y1="100" x2="45" y2="100" stroke="#92400e" strokeWidth="1" opacity="0.5" />
-        <line x1="35" y1="150" x2="45" y2="150" stroke="#92400e" strokeWidth="1" opacity="0.5" />
+        <line x1="30" y1="45" x2="40" y2="45" stroke="#b45309" strokeWidth="1.5" />
+        <line x1="30" y1="90" x2="40" y2="90" stroke="#b45309" strokeWidth="1.5" />
+        <line x1="30" y1="135" x2="40" y2="135" stroke="#b45309" strokeWidth="1.5" />
         {/* Finger holes */}
-        <circle cx="40" cy="70" r="2" fill="#92400e" opacity="0.6" />
-        <circle cx="40" cy="85" r="2" fill="#92400e" opacity="0.6" />
-        <circle cx="40" cy="115" r="2" fill="#92400e" opacity="0.6" />
-        <circle cx="40" cy="130" r="2" fill="#92400e" opacity="0.6" />
+        <circle cx="35" cy="65" r="2.5" fill="#b45309" />
+        <circle cx="35" cy="80" r="2.5" fill="#b45309" />
+        <circle cx="35" cy="105" r="2.5" fill="#b45309" />
+        <circle cx="35" cy="120" r="2.5" fill="#b45309" />
         {/* Mouthpiece */}
-        <ellipse cx="40" cy="20" rx="4" ry="3" fill="none" stroke="#92400e" strokeWidth="1" opacity="0.6" />
+        <ellipse cx="35" cy="20" rx="4" ry="3" fill="none" stroke="#b45309" strokeWidth="1.5" />
       </svg>
     </motion.div>
   );
 }
 
 // ---------------------------------------------------------------------------
-//  Peacock Feather — Krishna wears peacock feather in His crown
+//  Peacock Feather
 // ---------------------------------------------------------------------------
 function FloatingPeacock({
   delay,
@@ -170,9 +169,9 @@ function FloatingPeacock({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{
-        opacity: [0, 0.1, 0.06, 0.1, 0],
-        y: [0, -15, 5, -10, 0],
-        rotate: [0, 8, -5, 3, 0],
+        opacity: [0, 0.3, 0.2, 0.3, 0],
+        y: [0, -18, 8, -12, 0],
+        rotate: [0, 10, -6, 4, 0],
       }}
       transition={{
         duration: typeof duration === "string" ? parseFloat(duration) : duration,
@@ -187,33 +186,19 @@ function FloatingPeacock({
         transform: `scale(${scale})`,
       }}
     >
-      <svg width="70" height="100" viewBox="0 0 70 100" fill="none">
+      <svg width="60" height="90" viewBox="0 0 60 90" fill="none">
         {/* Feather stem */}
-        <line x1="35" y1="50" x2="35" y2="95" stroke="#92400e" strokeWidth="1" opacity="0.5" />
+        <line x1="30" y1="45" x2="30" y2="88" stroke="#b45309" strokeWidth="1.5" />
         {/* Eye of the feather */}
-        <ellipse cx="35" cy="35" rx="18" ry="25" fill="none" stroke="#0d9488" strokeWidth="1" opacity="0.4" />
-        <ellipse cx="35" cy="35" rx="12" ry="18" fill="none" stroke="#0891b2" strokeWidth="1" opacity="0.5" />
-        <ellipse cx="35" cy="35" rx="7" ry="11" fill="none" stroke="#7c3aed" strokeWidth="1" opacity="0.5" />
-        <ellipse cx="35" cy="35" rx="3" ry="5" fill="#1e3a8a" opacity="0.4" />
+        <ellipse cx="30" cy="32" rx="16" ry="22" fill="#0d9488" fillOpacity="0.1" stroke="#0d9488" strokeWidth="1.5" />
+        <ellipse cx="30" cy="32" rx="11" ry="16" fill="#0891b2" fillOpacity="0.12" stroke="#0891b2" strokeWidth="1.5" />
+        <ellipse cx="30" cy="32" rx="6" ry="10" fill="#7c3aed" fillOpacity="0.15" stroke="#7c3aed" strokeWidth="1.5" />
+        <ellipse cx="30" cy="32" rx="3" ry="5" fill="#1e3a8a" fillOpacity="0.3" />
         {/* Feather barbs */}
-        {[...Array(8)].map((_, i) => (
-          <g key={i} opacity="0.3">
-            <line
-              x1="35"
-              y1={45 + i * 5}
-              x2="20"
-              y2={40 + i * 5}
-              stroke="#0d9488"
-              strokeWidth="0.5"
-            />
-            <line
-              x1="35"
-              y1={45 + i * 5}
-              x2="50"
-              y2={40 + i * 5}
-              stroke="#0d9488"
-              strokeWidth="0.5"
-            />
+        {[...Array(7)].map((_, i) => (
+          <g key={i} opacity="0.4">
+            <line x1="30" y1={42 + i * 5} x2="18" y2={38 + i * 5} stroke="#0d9488" strokeWidth="0.8" />
+            <line x1="30" y1={42 + i * 5} x2="42" y2={38 + i * 5} stroke="#0d9488" strokeWidth="0.8" />
           </g>
         ))}
       </svg>
@@ -222,7 +207,7 @@ function FloatingPeacock({
 }
 
 // ---------------------------------------------------------------------------
-//  Falling Lotus Petal — Braj is the land of Radha-Krishna's lotus pastimes
+//  Falling Lotus Petal
 // ---------------------------------------------------------------------------
 function FallingPetal({
   delay,
@@ -238,9 +223,9 @@ function FallingPetal({
       initial={{ y: "-10%", opacity: 0, rotate: 0 }}
       animate={{
         y: "110vh",
-        opacity: [0, 0.4, 0.3, 0],
+        opacity: [0, 0.6, 0.5, 0.6, 0],
         rotate: [0, 180, 360, 540],
-        x: [0, 30, -20, 10],
+        x: [0, 35, -25, 12],
       }}
       transition={{
         duration,
@@ -250,16 +235,16 @@ function FallingPetal({
       }}
       style={{ position: "absolute", left, top: 0 }}
     >
-      <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+      <svg width="22" height="26" viewBox="0 0 22 26" fill="none">
         <path
-          d="M10 0 C 15 6, 18 12, 10 24 C 2 12, 5 6, 10 0 Z"
+          d="M11 0 C 17 7, 20 14, 11 26 C 2 14, 5 7, 11 0 Z"
           fill="#f9a8d4"
-          opacity="0.5"
+          fillOpacity="0.6"
         />
         <path
-          d="M10 4 C 13 8, 14 14, 10 20 C 6 14, 7 8, 10 4 Z"
+          d="M11 4 C 14 9, 15 15, 11 22 C 7 15, 8 9, 11 4 Z"
           fill="#ec4899"
-          opacity="0.3"
+          fillOpacity="0.4"
         />
       </svg>
     </motion.div>
@@ -267,7 +252,7 @@ function FallingPetal({
 }
 
 // ---------------------------------------------------------------------------
-//  Fading Om Symbol — sacred sound vibration
+//  Fading Om Symbol
 // ---------------------------------------------------------------------------
 function FadingOm({
   top,
@@ -282,8 +267,8 @@ function FadingOm({
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{
-        opacity: [0, 0.08, 0.05, 0.08, 0],
-        scale: [0.8, 1.1, 1, 1.1, 0.8],
+        opacity: [0, 0.18, 0.12, 0.18, 0],
+        scale: [0.8, 1.15, 1, 1.15, 0.8],
       }}
       transition={{
         duration: 12,
@@ -295,10 +280,11 @@ function FadingOm({
         position: "absolute",
         top,
         left,
-        fontSize: "3rem",
+        fontSize: "3.5rem",
         color: "#d97706",
         fontWeight: 300,
         fontFamily: "serif",
+        textShadow: "0 0 20px rgba(217,119,6,0.3)",
       }}
     >
       ॐ
@@ -307,7 +293,7 @@ function FadingOm({
 }
 
 // ---------------------------------------------------------------------------
-//  Diya Glow — warm sparkles like oil lamps in temples
+//  Diya Glow — warm sparkles
 // ---------------------------------------------------------------------------
 function DiyaGlow({
   top,
@@ -322,8 +308,8 @@ function DiyaGlow({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{
-        opacity: [0, 0.6, 0.3, 0.6, 0],
-        scale: [0.5, 1.2, 0.8, 1.1, 0.5],
+        opacity: [0, 0.8, 0.4, 0.8, 0],
+        scale: [0.5, 1.3, 0.9, 1.2, 0.5],
       }}
       transition={{
         duration: 4,
@@ -335,43 +321,39 @@ function DiyaGlow({
         position: "absolute",
         top,
         left,
-        width: 6,
-        height: 6,
+        width: 8,
+        height: 8,
         borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(251,191,36,0.8) 0%, rgba(217,119,6,0.3) 50%, transparent 70%)",
-        boxShadow: "0 0 12px rgba(251,191,36,0.5), 0 0 24px rgba(217,119,6,0.3)",
+        background: "radial-gradient(circle, rgba(251,191,36,0.9) 0%, rgba(217,119,6,0.4) 50%, transparent 70%)",
+        boxShadow: "0 0 16px rgba(251,191,36,0.6), 0 0 32px rgba(217,119,6,0.3)",
       }}
     />
   );
 }
 
 // ---------------------------------------------------------------------------
-//  Music Toggle Button — ambient flute sound (optional, requires audio file)
+//  Music Toggle Button
 // ---------------------------------------------------------------------------
 export function MusicToggle() {
   const [playing, setPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Audio element — user must click to start (browser autoplay policy)
-    if (!audioRef.current) {
-      audioRef.current = new Audio("/ambient-flute.mp3");
-      audioRef.current.loop = true;
-      audioRef.current.volume = 0.25;
-    }
+    const a = new Audio("/ambient-flute.mp3");
+    a.loop = true;
+    a.volume = 0.25;
+    setAudio(a);
     return () => {
-      audioRef.current?.pause();
+      a.pause();
     };
   }, []);
 
   const toggle = () => {
-    if (!audioRef.current) return;
+    if (!audio) return;
     if (playing) {
-      audioRef.current.pause();
+      audio.pause();
     } else {
-      audioRef.current.play().catch(() => {
-        // Audio file not found — silently fail
-      });
+      audio.play().catch(() => {});
     }
     setPlaying(!playing);
   };
@@ -380,10 +362,9 @@ export function MusicToggle() {
     <button
       onClick={toggle}
       aria-label={playing ? "Pause ambient music" : "Play ambient flute music"}
-      className="fixed bottom-20 right-4 z-50 w-11 h-11 rounded-full bg-braj-deep/90 text-gold border border-gold/30 shadow-lg flex items-center justify-center hover:bg-braj-deep hover:scale-110 transition-all duration-300 backdrop-blur-sm"
+      className="fixed bottom-20 right-4 z-50 w-11 h-11 rounded-full bg-braj-deep/90 text-gold border border-gold/40 shadow-lg flex items-center justify-center hover:bg-braj-deep hover:scale-110 transition-all duration-300 backdrop-blur-sm"
       title={playing ? "Pause music" : "Play ambient flute"}
     >
-      {/* Animated equalizer bars when playing */}
       {playing ? (
         <div className="flex items-end gap-0.5 h-4">
           {[0, 1, 2, 3].map((i) => (
@@ -403,11 +384,10 @@ export function MusicToggle() {
         </div>
       ) : (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          {/* Flute icon */}
-          <rect x="4" y="10" width="16" height="4" rx="2" fill="currentColor" opacity="0.8" />
-          <circle cx="8" cy="12" r="0.8" fill="#1a1f3a" />
-          <circle cx="12" cy="12" r="0.8" fill="#1a1f3a" />
-          <circle cx="16" cy="12" r="0.8" fill="#1a1f3a" />
+          <rect x="4" y="10" width="16" height="4" rx="2" fill="currentColor" opacity="0.9" />
+          <circle cx="8" cy="12" r="0.9" fill="#1a1f3a" />
+          <circle cx="12" cy="12" r="0.9" fill="#1a1f3a" />
+          <circle cx="16" cy="12" r="0.9" fill="#1a1f3a" />
         </svg>
       )}
     </button>
