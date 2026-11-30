@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { WhatsAppFloat } from "@/components/site/whatsapp-float";
+import { AmbientBackground, MusicToggle } from "@/components/site/ambient-background";
 import { HomePage } from "@/components/site/pages/home-page";
 import { PackagePage } from "@/components/site/pages/package-page";
 import { ServicesPage } from "@/components/site/pages/services-page";
@@ -29,21 +30,25 @@ export default function Home() {
   }, [setPageFromUrl]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      <main className="flex-1">
-        {currentPage === "home" && <HomePage />}
-        {currentPage === "package" && <PackagePage />}
-        {currentPage === "services" && <ServicesPage />}
-        {currentPage === "blogs" && <BlogsPage />}
-        {currentPage === "contact" && <ContactPage />}
-        {currentPage === "about" && <AboutPage />}
-        {currentPage === "privacy" && <PrivacyPage />}
-        {currentPage === "terms" && <TermsPage />}
-        {currentPage === "admin" && <AdminPage />}
-      </main>
-      <Footer />
-      <WhatsAppFloat />
+    <div className="min-h-screen flex flex-col bg-background relative">
+      <AmbientBackground />
+      <div className="relative z-10 flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-1">
+          {currentPage === "home" && <HomePage />}
+          {currentPage === "package" && <PackagePage />}
+          {currentPage === "services" && <ServicesPage />}
+          {currentPage === "blogs" && <BlogsPage />}
+          {currentPage === "contact" && <ContactPage />}
+          {currentPage === "about" && <AboutPage />}
+          {currentPage === "privacy" && <PrivacyPage />}
+          {currentPage === "terms" && <TermsPage />}
+          {currentPage === "admin" && <AdminPage />}
+        </main>
+        <Footer />
+        <WhatsAppFloat />
+        <MusicToggle />
+      </div>
     </div>
   );
 }
