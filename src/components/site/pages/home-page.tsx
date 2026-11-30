@@ -36,7 +36,7 @@ export function HomePage() {
       <HowItWorks />
 
       {/* Package preview — links to Package page */}
-      <section className="py-16 sm:py-20 bg-background" aria-labelledby="home-packages-heading">
+      <section className="py-16 sm:py-20 bg-background/60" aria-labelledby="home-packages-heading">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <Badge variant="secondary" className="mb-3">
@@ -126,7 +126,7 @@ export function HomePage() {
       </section>
 
       {/* Sacred Sites preview — links to Services page */}
-      <section className="py-16 sm:py-20 bg-muted/40" aria-labelledby="home-sites-heading">
+      <section className="py-16 sm:py-20 bg-muted/30" aria-labelledby="home-sites-heading">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <Badge variant="secondary" className="mb-3">
@@ -152,7 +152,7 @@ export function HomePage() {
                 onClick={() => navigate("services")}
               >
                 <Card className="overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all">
-                  <div className="relative h-40 sm:h-44 overflow-hidden bg-muted">
+                  <div className="relative h-40 sm:h-44 overflow-hidden bg-muted/40">
                     <img
                       src={site.image}
                       alt={site.name}
@@ -184,7 +184,7 @@ export function HomePage() {
       </section>
 
       {/* Festival preview */}
-      <section className="py-16 sm:py-20 bg-background" aria-labelledby="home-festivals-heading">
+      <section className="py-16 sm:py-20 bg-background/60" aria-labelledby="home-festivals-heading">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <Badge variant="secondary" className="mb-3">
@@ -226,7 +226,7 @@ export function HomePage() {
       <Testimonials />
 
       {/* About preview — links to About page */}
-      <section className="py-16 sm:py-20 bg-muted/40" aria-labelledby="home-about-heading">
+      <section className="py-16 sm:py-20 bg-muted/30" aria-labelledby="home-about-heading">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -244,13 +244,13 @@ export function HomePage() {
                 local pandit arrangements, and deep devotion.
               </p>
               <div className="mt-6 grid grid-cols-2 gap-4 max-w-md">
-                <div className="bg-background rounded-xl p-4 text-center border border-border">
+                <div className="bg-background/60 rounded-xl p-4 text-center border border-border">
                   <p className="text-2xl font-bold text-primary">
                     <CountUp target={25000} suffix="+" />
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">Blessed Pilgrims</p>
                 </div>
-                <div className="bg-background rounded-xl p-4 text-center border border-border">
+                <div className="bg-background/60 rounded-xl p-4 text-center border border-border">
                   <p className="text-2xl font-bold text-primary">
                     <CountUp target={84} />
                   </p>

@@ -38,14 +38,14 @@ export function AmbientBackground() {
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none overflow-hidden"
-      style={{ pointerEvents: "none", zIndex: 1 }}
+      style={{ pointerEvents: "none", zIndex: 8 }}
     >
       {/* Soft radial gradient tint — warm saffron glow */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 60% 40% at 15% 8%, rgba(217,119,6,0.12), transparent 60%), radial-gradient(ellipse 50% 40% at 85% 85%, rgba(180,83,9,0.10), transparent 60%), radial-gradient(ellipse 40% 30% at 50% 50%, rgba(251,191,36,0.05), transparent 70%)",
+            "radial-gradient(ellipse 60% 40% at 15% 8%, rgba(217,119,6,0.18), transparent 60%), radial-gradient(ellipse 50% 40% at 85% 85%, rgba(180,83,9,0.15), transparent 60%), radial-gradient(ellipse 40% 30% at 50% 50%, rgba(251,191,36,0.08), transparent 70%)",
         }}
       />
 
@@ -103,7 +103,7 @@ function FloatingFlute({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{
-        opacity: [0, 0.35, 0.25, 0.35, 0],
+        opacity: [0, 0.45, 0.35, 0.45, 0],
         y: [0, -25, 12, -18, 0],
         rotate: [0, 6, -4, 3, 0],
       }}
@@ -169,7 +169,7 @@ function FloatingPeacock({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{
-        opacity: [0, 0.3, 0.2, 0.3, 0],
+        opacity: [0, 0.4, 0.3, 0.4, 0],
         y: [0, -18, 8, -12, 0],
         rotate: [0, 10, -6, 4, 0],
       }}
@@ -223,7 +223,7 @@ function FallingPetal({
       initial={{ y: "-10%", opacity: 0, rotate: 0 }}
       animate={{
         y: "110vh",
-        opacity: [0, 0.6, 0.5, 0.6, 0],
+        opacity: [0, 0.7, 0.6, 0.7, 0],
         rotate: [0, 180, 360, 540],
         x: [0, 35, -25, 12],
       }}
@@ -267,7 +267,7 @@ function FadingOm({
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{
-        opacity: [0, 0.18, 0.12, 0.18, 0],
+        opacity: [0, 0.25, 0.18, 0.25, 0],
         scale: [0.8, 1.15, 1, 1.15, 0.8],
       }}
       transition={{
@@ -308,8 +308,8 @@ function DiyaGlow({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{
-        opacity: [0, 0.8, 0.4, 0.8, 0],
-        scale: [0.5, 1.3, 0.9, 1.2, 0.5],
+        opacity: [0, 0.9, 0.5, 0.9, 0],
+        scale: [0.5, 1.4, 0.9, 1.3, 0.5],
       }}
       transition={{
         duration: 4,

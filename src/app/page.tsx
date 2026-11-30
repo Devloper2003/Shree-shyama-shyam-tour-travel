@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col relative" style={{ background: "oklch(0.985 0.006 70)" }}>
       <AmbientBackground />
-      <div className="relative flex flex-col min-h-screen" style={{ zIndex: 10, background: "transparent" }}>
+      <div className="relative flex flex-col min-h-screen" style={{ zIndex: 9, background: "transparent" }}>
         <Header />
         <main className="flex-1 relative" style={{ background: "transparent" }}>
           {currentPage === "home" && <HomePage />}
