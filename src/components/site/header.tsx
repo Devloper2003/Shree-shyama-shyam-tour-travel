@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { siteConfig, buildTelLink } from "@/lib/site-config";
 import { usePageStore, type PageName } from "@/lib/page-store";
 
@@ -117,6 +118,11 @@ export function Header() {
               <span className="sm:hidden">Book</span>
             </Button>
 
+            {/* Theme toggle — light/dark mode */}
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
+
             {/* Mobile menu button — larger touch target (44px) */}
             <Button
               variant="ghost"
@@ -187,6 +193,10 @@ export function Header() {
             </nav>
             {/* Bottom actions */}
             <div className="p-4 border-t border-border flex flex-col gap-2">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-sm text-muted-foreground">Theme</span>
+                <ThemeToggle />
+              </div>
               <a href={buildTelLink()}>
                 <Button variant="outline" className="w-full h-12 gap-2 text-base">
                   <Phone className="w-5 h-5" /> {siteConfig.phoneDisplay}
