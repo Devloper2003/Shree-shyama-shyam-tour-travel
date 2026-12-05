@@ -1,8 +1,7 @@
 "use client";
 
 import { Contact } from "@/components/site/contact";
-import { Badge } from "@/components/ui/badge";
-import { MessageCircle } from "lucide-react";
+import { PageHero } from "@/components/site/page-hero";
 import { usePageStore } from "@/lib/page-store";
 
 export function ContactPage() {
@@ -15,23 +14,17 @@ export function ContactPage() {
     : "no-prefill";
 
   return (
-    <div className="pt-8 pb-16">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <Badge variant="secondary" className="mb-3">
-            <MessageCircle className="w-3 h-3 mr-1" /> Book Your Yatra
-          </Badge>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Begin Your Sacred Braj Yatra
-          </h1>
-          <p className="mt-4 text-muted-foreground text-base sm:text-lg">
-            Share your sankalp and our Braj team will call you back within 15 minutes to confirm
-            your yatra. For instant confirmation, use WhatsApp or Call — your yatra details go
-            straight to us with a warm &ldquo;Radhe Radhe&rdquo;.
-          </p>
-        </div>
+    <div className="pb-16">
+      <PageHero
+        title="Begin Your Sacred Braj Yatra"
+        sanskritTitle="अपनी ब्रज यात्रा आरंभ करें"
+        subtitle="Share your sankalp and our Braj team will call you back within 15 minutes to confirm your yatra. For instant confirmation, use WhatsApp or Call — your yatra details go straight to us with a warm Radhe Radhe."
+        badge="Book Your Yatra"
+        image="/sites/vishram-ghat.jpg"
+      />
+      <div className="mt-10">
+        <Contact key={formKey} />
       </div>
-      <Contact key={formKey} />
     </div>
   );
 }

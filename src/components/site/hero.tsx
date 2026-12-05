@@ -47,11 +47,11 @@ export function Hero() {
       <div className="absolute inset-0" aria-hidden="true">
         <img
           src="/sites/prem-mandir.jpg"
-          alt=""
-          className="block w-full h-full object-cover opacity-25"
+          alt="Prem Mandir Vrindavan — sacred Braj Yatra background"
+          className="block w-full h-full object-cover opacity-55"
         />
-        {/* Dark blue overlay for text contrast */}
-        <div className="absolute inset-0 bg-braj-gradient opacity-85" />
+        {/* Dark blue gradient overlay for text contrast (keeps image visible) */}
+        <div className="absolute inset-0 bg-gradient-to-br from-braj-deep/80 via-braj-deep/60 to-braj-deep/80" />
       </div>
 
       {/* Decorative gradient blobs */}

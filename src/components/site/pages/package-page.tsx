@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { ScrollableTabs } from "@/components/site/scrollable-tabs";
+import { PageHero } from "@/components/site/page-hero";
 import { yatraPackages, type YatraPackageCategory } from "@/lib/site-data";
 import { usePageStore } from "@/lib/page-store";
 import { siteConfig, buildTelLink, buildWhatsAppLink } from "@/lib/site-config";
@@ -67,22 +68,15 @@ export function PackagePage() {
   };
 
   return (
-    <div className="pt-8 pb-16 bg-background">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Page header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <Badge variant="secondary" className="mb-3">
-            <MapPin className="w-3 h-3 mr-1" /> Yatra Packages
-          </Badge>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Choose Your Sacred Braj Yatra
-          </h1>
-          <p className="mt-4 text-muted-foreground text-base sm:text-lg">
-            From a single day of darshan at Mathura-Vrindavan to the complete 7-day Braj + Jaipur +
-            Khajuraho circuit — every package is led by Braj-born guides and includes AC cab,
-            driver-cum-guide, and all temple visits.
-          </p>
-        </div>
+    <div className="pb-16">
+      <PageHero
+        title="Choose Your Sacred Braj Yatra"
+        sanskritTitle="अपनी ब्रज यात्रा चुनें"
+        subtitle="2N/3D, 3N/4D with Agra, 84 Kos Yatra, or 6N/7D fully customized. All packages customizable as per your demand. Pickup from Delhi and Agra also available."
+        badge="Yatra Packages"
+        image="/sites/govardhan.webp"
+      />
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
 
         {/* Scrollable tabs */}
         <ScrollableTabs

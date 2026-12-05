@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePageStore } from "@/lib/page-store";
 import { staticBlogPosts, type StaticBlogPost } from "@/lib/blog-data";
+import { PageHero } from "@/components/site/page-hero";
 
 type BlogPost = {
   id: string;
@@ -155,21 +156,15 @@ export function BlogsPage() {
 
   // Blog list view
   return (
-    <div className="pt-8 pb-16 bg-background">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Page header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <Badge variant="secondary" className="mb-3">
-            <BookOpen className="w-4 h-4 mr-1.5" /> Blog
-          </Badge>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            Braj Yatra Blog & Pilgrimage Guides
-          </h1>
-          <p className="mt-4 text-muted-foreground text-base sm:text-lg">
-            Stories, guides, and spiritual insights about Braj Mandala — to help you plan
-            your sacred pilgrimage with devotion and knowledge.
-          </p>
-        </div>
+    <div className="pb-16">
+      <PageHero
+        title="Braj Yatra Blog & Pilgrimage Guides"
+        sanskritTitle="ब्रज यात्रा ब्लॉग"
+        subtitle="Stories, guides, and spiritual insights about Braj Mandala — to help you plan your sacred pilgrimage with devotion and knowledge."
+        badge="Blog"
+        image="/sites/seva-kunj.jpg"
+      />
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
 
         {/* Category filter */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/site/count-up";
 import { OmIcon } from "@/components/site/om-icon";
+import { PageHero } from "@/components/site/page-hero";
 import { aboutPoints, whyChooseUs, faqs, faqCategories } from "@/lib/site-data";
 import { siteConfig } from "@/lib/site-config";
 import { usePageStore } from "@/lib/page-store";
@@ -46,19 +47,15 @@ export function AboutPage() {
   const filteredFaqs = activeFaq === "all" ? faqs : faqs.filter((f) => f.category === activeFaq);
 
   return (
-    <div className="pt-8 pb-16 bg-background">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Page header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <Badge variant="secondary" className="mb-3">
-            <OmIcon className="w-3 h-3 mr-1" /> About Us
-          </Badge>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-            {siteConfig.name}
-          </h1>
-          <p className="mt-2 text-primary font-medium text-lg">{siteConfig.tagline}</p>
-          <p className="mt-1 text-sm text-saffron font-medium">{siteConfig.sanskritTagline}</p>
-        </div>
+    <div className="pb-16">
+      <PageHero
+        title={siteConfig.name}
+        sanskritTitle={siteConfig.sanskritTagline}
+        subtitle={siteConfig.tagline}
+        badge="About Us"
+        image="/sites/radha-rani.jpg"
+      />
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
 
         {/* Story + Stats */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-20">
