@@ -40,20 +40,19 @@ export function HomePage() {
       <VrindavanSectionBackground
         ariaLabelledby="home-packages-heading"
         seed={0}
-       
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <Badge variant="secondary" className="mb-3">
+            <Badge variant="secondary" className="mb-3 bg-white/15 text-white border-white/20 backdrop-blur-sm">
               <MapPin className="w-3 h-3 mr-1" /> Yatra Packages
             </Badge>
-            <h2 id="home-packages-heading" className="text-3xl sm:text-4xl font-bold text-foreground">
+            <h2 id="home-packages-heading" className="text-3xl sm:text-4xl font-bold text-white drop-shadow-lg">
               Customized Braj Yatra Packages
             </h2>
-            <p className="mt-4 text-muted-foreground text-base sm:text-lg">
+            <p className="mt-4 text-white/90 text-base sm:text-lg drop-shadow">
               2N/3D, 3N/4D with Agra, 84 Kos Yatra, or 6N/7D fully customized.
               All packages are customizable as per your demand.{" "}
-              <strong className="text-primary">Pickup from Delhi and Agra also available.</strong>
+              <strong className="text-gold">Pickup from Delhi and Agra also available.</strong>
             </p>
           </div>
 
@@ -138,13 +137,13 @@ export function HomePage() {
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <Badge variant="secondary" className="mb-3">
+            <Badge variant="secondary" className="mb-3 bg-white/15 text-white border-white/20 backdrop-blur-sm">
               <Sparkles className="w-3 h-3 mr-1" /> Sacred Sites
             </Badge>
-            <h2 id="home-sites-heading" className="text-3xl sm:text-4xl font-bold text-foreground">
+            <h2 id="home-sites-heading" className="text-3xl sm:text-4xl font-bold text-white drop-shadow-lg">
               Walk Through Krishna&apos;s Divine Pastimes
             </h2>
-            <p className="mt-4 text-muted-foreground text-base sm:text-lg">
+            <p className="mt-4 text-white/90 text-base sm:text-lg drop-shadow">
               From Krishna Janmabhoomi to Govardhan Hill — explore the sacred sites of Braj Mandala.
             </p>
           </div>
@@ -203,7 +202,7 @@ export function HomePage() {
             <Badge variant="secondary" className="mb-3">
               <Calendar className="w-3 h-3 mr-1" /> Auspicious Dates
             </Badge>
-            <h2 id="home-festivals-heading" className="text-3xl sm:text-4xl font-bold text-foreground">
+            <h2 id="home-festivals-heading" className="text-3xl sm:text-4xl font-bold text-white drop-shadow-lg">
               Plan Your Yatra Around Sacred Festivals
             </h2>
           </div>
@@ -250,7 +249,7 @@ export function HomePage() {
               <Badge variant="secondary" className="mb-3">
                 <OmIcon className="w-3 h-3 mr-1" /> About Us
               </Badge>
-              <h2 id="home-about-heading" className="text-3xl sm:text-4xl font-bold text-foreground">
+              <h2 id="home-about-heading" className="text-3xl sm:text-4xl font-bold text-white drop-shadow-lg">
                 {siteConfig.name}
               </h2>
               <p className="mt-2 text-primary font-medium">{siteConfig.tagline}</p>

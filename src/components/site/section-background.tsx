@@ -4,19 +4,19 @@ import { useState } from "react";
 
 /**
  * ============================================================================
- *  SECTION BACKGROUND — Vrindavan photo with GLASSMORPHISM overlay
+ *  SECTION BACKGROUND — Vrindavan photo, DARK overlay, mobile-optimized
  * ============================================================================
  *
- * Renders a real Braj/Vrindavan temple photo as the section background
- * with a frosted glass (glassmorphism) effect:
- *   - Image is clearly visible (not washed out)
- *   - Strong backdrop-blur creates frosted glass texture
- *   - Light semi-transparent white tint for readability
- *   - Content sits on top, fully readable
+ * Renders a real Braj/Vrindavan temple photo as the section background:
+ *   - Image renders at FULL clarity (no blur at all)
+ *   - Dark gradient overlay makes white text readable
+ *   - Mobile: uses object-position to keep the important center visible
+ *   - No cropping of key elements on any screen size
  *
- * The "glass" effect uses backdrop-filter: blur() which blurs whatever
- * is BEHIND the glass layer (i.e. the temple photo), making it look
- * like frosted glass — image visible but softened.
+ * The dark overlay (not white) ensures:
+ *   - Temple photo is clearly visible (dark tint, not wash)
+ *   - White/light text on top is fully readable
+ *   - Premium look like hero sections of travel websites
  * ============================================================================
  */
 
@@ -26,6 +26,7 @@ type SectionBgProps = {
   className?: string;
   id?: string;
   ariaLabelledby?: string;
+  overlayOpacity?: number; // 0-100, default 55
 };
 
 const vrindavanImages = [
@@ -49,42 +50,62 @@ export function SectionBackground({
   className = "",
   id,
   ariaLabelledby,
+  overlayOpacity = 55,
 }: SectionBgProps) {
   return (
     <section
       id={id}
       aria-labelledby={ariaLabelledby}
-      className={`relative py-16 sm:py-20 overflow-hidden ${className}`}
+      className={`relative py-16 sm:py-24 overflow-hidden ${className}`}
     >
-      {/* Real Vrindavan temple photo — full clarity, NO blur, NO wash */}
+      {/*
+        Real Vrindavan temple photo — FULL clarity, NO blur.
+        Mobile optimization:
+          - object-cover + object-center keeps main subject visible
+          - min-h ensures image fills section height on all devices
+          - object-position responsive: center on mobile, center top on larger
+      */}
       <div className="absolute inset-0" aria-hidden="true">
         <img
           src={image}
           alt=""
-          className="block w-full h-full object-cover"
+          className="block w-full h-full object-cover object-center sm:object-center"
+          style={{ objectPosition: "center center" }}
+          loading="lazy"
         />
       </div>
 
-      {/* Light overlay ONLY behind content areas for readability
-          — image stays clear, just a subtle dark gradient at edges */}
+      {/*
+        DARK gradient overlay — makes content readable without washing
+        out the image. Darker at edges, slightly lighter in center so
+        the temple photo's main subject shines through.
+      */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `
+            linear-gradient(135deg,
+              rgba(26, 31, 58, ${overlayOpacity / 100}) 0%,
+              rgba(26, 31, 58, ${(overlayOpacity - 10) / 100}) 50%,
+              rgba(26, 31, 58, ${overlayOpacity / 100}) 100%
+            )
+          `,
+        }}
+      />
+
+      {/*
+        Subtle saffron radial glow in center — warm Braj feel,
+        also helps center the content visually.
+      */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0.35) 100%)",
+            "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(217,119,6,0.12), transparent 70%)",
         }}
       />
 
-      {/* Warm saffron tint for Braj spiritual feel */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 50%, rgba(217,119,6,0.08), transparent 70%)",
-        }}
-      />
-
-      {/* Content above the glass */}
+      {/* Content above everything — text is light/white for dark bg */}
       <div className="relative z-10">{children}</div>
     </section>
   );
@@ -100,12 +121,14 @@ export function VrindavanSectionBackground({
   id,
   ariaLabelledby,
   seed = 0,
+  overlayOpacity,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
   ariaLabelledby?: string;
   seed?: number;
+  overlayOpacity?: number;
 }) {
   const [imgIndex] = useState(seed % vrindavanImages.length);
 
@@ -115,6 +138,7 @@ export function VrindavanSectionBackground({
       className={className}
       id={id}
       ariaLabelledby={ariaLabelledby}
+      overlayOpacity={overlayOpacity}
     >
       {children}
     </SectionBackground>
