@@ -12,6 +12,7 @@ import { siteConfig } from "@/lib/site-config";
 import { yatraPackages, sacredSites, auspiciousDates } from "@/lib/site-data";
 import { CountUp } from "@/components/site/count-up";
 import { OmIcon } from "@/components/site/om-icon";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -36,7 +37,11 @@ export function HomePage() {
       <HowItWorks />
 
       {/* Package preview — links to Package page */}
-      <section className="py-16 sm:py-20 bg-background/60" aria-labelledby="home-packages-heading">
+      <VrindavanSectionBackground
+        ariaLabelledby="home-packages-heading"
+        seed={0}
+        blur={85}
+      >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <Badge variant="secondary" className="mb-3">
@@ -123,10 +128,14 @@ export function HomePage() {
             </Button>
           </div>
         </div>
-      </section>
+      </VrindavanSectionBackground>
 
       {/* Sacred Sites preview — links to Services page */}
-      <section className="py-16 sm:py-20 bg-muted/30" aria-labelledby="home-sites-heading">
+      <VrindavanSectionBackground
+        ariaLabelledby="home-sites-heading"
+        seed={3}
+        blur={87}
+      >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <Badge variant="secondary" className="mb-3">
@@ -181,10 +190,14 @@ export function HomePage() {
             </Button>
           </div>
         </div>
-      </section>
+      </VrindavanSectionBackground>
 
       {/* Festival preview */}
-      <section className="py-16 sm:py-20 bg-background/60" aria-labelledby="home-festivals-heading">
+      <VrindavanSectionBackground
+        ariaLabelledby="home-festivals-heading"
+        seed={6}
+        blur={86}
+      >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <Badge variant="secondary" className="mb-3">
@@ -221,12 +234,16 @@ export function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </VrindavanSectionBackground>
 
       <Testimonials />
 
       {/* About preview — links to About page */}
-      <section className="py-16 sm:py-20 bg-muted/30" aria-labelledby="home-about-heading">
+      <VrindavanSectionBackground
+        ariaLabelledby="home-about-heading"
+        seed={9}
+        blur={85}
+      >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -288,7 +305,7 @@ export function HomePage() {
             </motion.div>
           </div>
         </div>
-      </section>
+      </VrindavanSectionBackground>
     </>
   );
 }
