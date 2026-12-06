@@ -43,15 +43,16 @@ export function Hero() {
       className="relative bg-braj-gradient text-white overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      {/* Real temple background image with overlay for text readability */}
+      {/* Real temple background image — Radha Rani Temple, Barsana */}
       <div className="absolute inset-0" aria-hidden="true">
         <img
-          src="/sites/prem-mandir.jpg"
-          alt="Prem Mandir Vrindavan — sacred Braj Yatra background"
-          className="block w-full h-full object-cover opacity-55"
+          src="/sites/radha-rani-home.webp"
+          alt="Radha Rani Temple, Barsana — sacred Braj Yatra background"
+          className="block w-full h-full object-cover"
+          style={{ objectPosition: "center top" }}
         />
-        {/* Dark blue gradient overlay for text contrast (keeps image visible) */}
-        <div className="absolute inset-0 bg-gradient-to-br from-braj-deep/80 via-braj-deep/60 to-braj-deep/80" />
+        {/* Dark blue gradient overlay for text contrast (image stays visible) */}
+        <div className="absolute inset-0 bg-gradient-to-br from-braj-deep/85 via-braj-deep/65 to-braj-deep/85" />
       </div>
 
       {/* Decorative gradient blobs */}
