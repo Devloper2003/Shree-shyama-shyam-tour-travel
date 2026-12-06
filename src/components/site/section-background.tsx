@@ -56,7 +56,7 @@ export function SectionBackground({
       aria-labelledby={ariaLabelledby}
       className={`relative py-16 sm:py-20 overflow-hidden ${className}`}
     >
-      {/* Real Vrindavan temple photo — full clarity, no wash */}
+      {/* Real Vrindavan temple photo — full clarity, NO blur, NO wash */}
       <div className="absolute inset-0" aria-hidden="true">
         <img
           src={image}
@@ -65,18 +65,13 @@ export function SectionBackground({
         />
       </div>
 
-      {/* GLASSMORPHISM overlay — frosted glass effect
-          - backdrop-blur: blurs the image behind this layer
-          - semi-transparent white: light tint for readability
-          - No heavy opacity — image stays visible through the glass */}
+      {/* Light overlay ONLY behind content areas for readability
+          — image stays clear, just a subtle dark gradient at edges */}
       <div
         className="absolute inset-0"
         style={{
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-          backgroundColor: "rgba(255, 255, 255, 0.45)",
-          // Subtle inner border highlight for "glass edge" feel
-          boxShadow: "inset 0 0 120px rgba(255, 255, 255, 0.2)",
+          background:
+            "linear-gradient(to bottom, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0.35) 100%)",
         }}
       />
 
