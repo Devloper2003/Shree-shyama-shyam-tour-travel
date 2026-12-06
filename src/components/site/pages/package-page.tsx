@@ -77,7 +77,7 @@ export function PackagePage() {
         badge="Yatra Packages"
         image="/sites/govardhan.webp"
       />
-      <VrindavanSectionBackground seed={1}>
+      <VrindavanSectionBackground seed={11} overlayOpacity={50}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
 
         {/* Scrollable tabs */}
@@ -93,7 +93,7 @@ export function PackagePage() {
           key={`desc-${active}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center text-sm text-muted-foreground mb-8"
+          className="text-center text-sm text-white/90 mb-8 drop-shadow"
         >
           {tabs.find((t) => t.key === active)?.description}
         </motion.p>

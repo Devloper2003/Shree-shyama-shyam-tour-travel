@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Heart, MapPin, CheckCircle2, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { yatraSteps } from "@/lib/site-data";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 
 const stepIcons = [Heart, MapPin, CheckCircle2, Sparkles];
 const stepColors = [
@@ -15,20 +16,20 @@ const stepColors = [
 
 export function HowItWorks() {
   return (
-    <section
+    <VrindavanSectionBackground
       id="how-it-works"
-      className="py-16 sm:py-20 lg:py-24 bg-muted/40"
-      aria-labelledby="how-heading"
+      ariaLabelledby="how-heading"
+      seed={8}
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <Badge variant="secondary" className="mb-3">
+          <Badge variant="secondary" className="mb-3 bg-white/15 text-white border-white/20 backdrop-blur-sm">
             How Your Yatra Unfolds
           </Badge>
-          <h2 id="how-heading" className="text-3xl sm:text-4xl font-bold text-foreground">
+          <h2 id="how-heading" className="text-3xl sm:text-4xl font-bold text-white drop-shadow-lg">
             From Sankalp to Darshan — In 4 Sacred Steps
           </h2>
-          <p className="mt-4 text-muted-foreground text-base sm:text-lg">
+          <p className="mt-4 text-white/90 text-base sm:text-lg drop-shadow">
             We make your Braj Yatra as smooth as it is spiritual — from the first &ldquo;Radhe
             Radhe&rdquo; to the final darshan, every detail is handled with devotion.
           </p>
@@ -61,11 +62,11 @@ export function HowItWorks() {
                   {/* Icon circle with animated gradient pulse */}
                   <div className="relative mx-auto mb-5 w-24 h-24">
                     <motion.div
-                      className={`absolute inset-0 rounded-full bg-gradient-to-br ${stepColors[i]} opacity-20`}
+                      className={`absolute inset-0 rounded-full bg-gradient-to-br ${stepColors[i]} opacity-30`}
                       animate={{ scale: [1, 1.1, 1] }}
                       transition={{ duration: 3, repeat: Infinity, delay: i * 0.5 }}
                     />
-                    <div className="relative w-24 h-24 rounded-full bg-background border-2 border-gold flex items-center justify-center shadow-md">
+                    <div className="relative w-24 h-24 rounded-full bg-white/90 backdrop-blur-sm border-2 border-gold flex items-center justify-center shadow-lg">
                       <Icon className="w-10 h-10 text-primary" />
                     </div>
                     {/* Step number badge */}
@@ -74,14 +75,14 @@ export function HowItWorks() {
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-foreground mb-2">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                  <h3 className="text-lg font-bold text-white mb-2 drop-shadow">{step.title}</h3>
+                  <p className="text-sm text-white/85 leading-relaxed drop-shadow">{step.description}</p>
                 </motion.div>
               );
             })}
           </div>
         </div>
       </div>
-    </section>
+    </VrindavanSectionBackground>
   );
 }

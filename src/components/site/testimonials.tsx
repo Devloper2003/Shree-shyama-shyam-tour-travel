@@ -6,6 +6,7 @@ import { Star, Quote } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollableTabs } from "@/components/site/scrollable-tabs";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 import { testimonials, type Testimonial } from "@/lib/site-data";
 
 type FilterKey = "all" | "complete" | "day-tour" | "airport" | "custom";
@@ -50,20 +51,20 @@ export function Testimonials() {
   const animationDuration = `${Math.max(30, filtered.length * 12)}s`;
 
   return (
-    <section
+    <VrindavanSectionBackground
       id="testimonials"
-      className="py-16 sm:py-20 lg:py-24 bg-muted/40 overflow-hidden"
-      aria-labelledby="testimonials-heading"
+      ariaLabelledby="testimonials-heading"
+      seed={10}
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <Badge variant="secondary" className="mb-3">
+          <Badge variant="secondary" className="mb-3 bg-white/15 text-white border-white/20 backdrop-blur-sm">
             Pilgrim Experiences
           </Badge>
-          <h2 id="testimonials-heading" className="text-3xl sm:text-4xl font-bold text-foreground">
+          <h2 id="testimonials-heading" className="text-3xl sm:text-4xl font-bold text-white drop-shadow-lg">
             What Our Pilgrims Say
           </h2>
-          <p className="mt-4 text-muted-foreground text-base sm:text-lg">
+          <p className="mt-4 text-white/90 text-base sm:text-lg drop-shadow">
             Real experiences from devotees who walked Braj&apos;s sacred grounds with us. Filter
             by yatra type to read stories similar to the journey you&apos;re planning.
           </p>
@@ -174,6 +175,6 @@ export function Testimonials() {
           }
         }
       `}</style>
-    </section>
+    </VrindavanSectionBackground>
   );
 }
