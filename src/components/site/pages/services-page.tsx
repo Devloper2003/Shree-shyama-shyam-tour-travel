@@ -19,7 +19,7 @@ export function ServicesPage() {
         badge="Our Services"
         image="/sites/banke-bihari.jpg"
       />
-      <VrindavanSectionBackground seed={2} blur={87}>
+      <VrindavanSectionBackground seed={2}>
         <div className="mt-10">
           <SacredSites />
           <Coverage />

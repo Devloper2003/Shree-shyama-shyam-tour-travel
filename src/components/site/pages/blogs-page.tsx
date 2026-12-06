@@ -165,7 +165,7 @@ export function BlogsPage() {
         badge="Blog"
         image="/sites/seva-kunj.jpg"
       />
-      <VrindavanSectionBackground seed={4} blur={88}>
+      <VrindavanSectionBackground seed={4}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
 
         {/* Category filter */}

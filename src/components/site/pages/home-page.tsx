@@ -40,7 +40,7 @@ export function HomePage() {
       <VrindavanSectionBackground
         ariaLabelledby="home-packages-heading"
         seed={0}
-        blur={85}
+       
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -134,7 +134,7 @@ export function HomePage() {
       <VrindavanSectionBackground
         ariaLabelledby="home-sites-heading"
         seed={3}
-        blur={87}
+       
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -196,7 +196,7 @@ export function HomePage() {
       <VrindavanSectionBackground
         ariaLabelledby="home-festivals-heading"
         seed={6}
-        blur={86}
+       
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -242,7 +242,7 @@ export function HomePage() {
       <VrindavanSectionBackground
         ariaLabelledby="home-about-heading"
         seed={9}
-        blur={85}
+       
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">

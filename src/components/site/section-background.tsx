@@ -1,25 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
 
 /**
  * ============================================================================
- *  SECTION BACKGROUND IMAGE — Vrindavan photo with light white blur overlay
+ *  SECTION BACKGROUND — Vrindavan photo with GLASSMORPHISM overlay
  * ============================================================================
  *
  * Renders a real Braj/Vrindavan temple photo as the section background
- * with a white blur overlay so the image is visible but content stays
- * readable. Used on white-background sections (packages, services, etc.)
+ * with a frosted glass (glassmorphism) effect:
+ *   - Image is clearly visible (not washed out)
+ *   - Strong backdrop-blur creates frosted glass texture
+ *   - Light semi-transparent white tint for readability
+ *   - Content sits on top, fully readable
  *
- * The overlay uses backdrop-blur + white opacity to create a "frosted glass"
- * effect — image shows through softly, text is fully readable.
+ * The "glass" effect uses backdrop-filter: blur() which blurs whatever
+ * is BEHIND the glass layer (i.e. the temple photo), making it look
+ * like frosted glass — image visible but softened.
  * ============================================================================
  */
 
 type SectionBgProps = {
-  image: string; // e.g. "/sites/banke-bihari.jpg"
-  blur?: number; // overlay opacity 0-100 (default 82 = very light, image barely visible)
+  image: string;
   children: React.ReactNode;
   className?: string;
   id?: string;
@@ -43,7 +45,6 @@ const vrindavanImages = [
 
 export function SectionBackground({
   image,
-  blur = 82,
   children,
   className = "",
   id,
@@ -55,38 +56,47 @@ export function SectionBackground({
       aria-labelledby={ariaLabelledby}
       className={`relative py-16 sm:py-20 overflow-hidden ${className}`}
     >
-      {/* Real Vrindavan image — fixed within section */}
+      {/* Real Vrindavan temple photo — full clarity, no wash */}
       <div className="absolute inset-0" aria-hidden="true">
         <img
           src={image}
           alt=""
           className="block w-full h-full object-cover"
         />
-        {/* Light white blur overlay — image visible, content readable */}
-        <div
-          className="absolute inset-0 backdrop-blur-[3px]"
-          style={{
-            backgroundColor: `rgba(255, 255, 255, ${blur / 100})`,
-          }}
-        />
-        {/* Subtle warm tint for Braj feel */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 50%, rgba(217,119,6,0.04), transparent 70%)",
-          }}
-        />
       </div>
 
-      {/* Content above the image */}
+      {/* GLASSMORPHISM overlay — frosted glass effect
+          - backdrop-blur: blurs the image behind this layer
+          - semi-transparent white: light tint for readability
+          - No heavy opacity — image stays visible through the glass */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          backgroundColor: "rgba(255, 255, 255, 0.45)",
+          // Subtle inner border highlight for "glass edge" feel
+          boxShadow: "inset 0 0 120px rgba(255, 255, 255, 0.2)",
+        }}
+      />
+
+      {/* Warm saffron tint for Braj spiritual feel */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 50%, rgba(217,119,6,0.08), transparent 70%)",
+        }}
+      />
+
+      {/* Content above the glass */}
       <div className="relative z-10">{children}</div>
     </section>
   );
 }
 
 /**
- * Auto-rotating Vrindavan background — picks a random temple photo
+ * Auto-rotating Vrindavan background — picks a temple photo
  * for variety across different sections.
  */
 export function VrindavanSectionBackground({
@@ -94,22 +104,19 @@ export function VrindavanSectionBackground({
   className = "",
   id,
   ariaLabelledby,
-  blur = 82,
   seed = 0,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
   ariaLabelledby?: string;
-  blur?: number;
   seed?: number;
 }) {
-  const [imgIndex, setImgIndex] = useState(seed % vrindavanImages.length);
+  const [imgIndex] = useState(seed % vrindavanImages.length);
 
   return (
     <SectionBackground
       image={vrindavanImages[imgIndex]}
-      blur={blur}
       className={className}
       id={id}
       ariaLabelledby={ariaLabelledby}

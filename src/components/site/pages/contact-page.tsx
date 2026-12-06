@@ -23,7 +23,7 @@ export function ContactPage() {
         badge="Book Your Yatra"
         image="/sites/vishram-ghat.jpg"
       />
-      <VrindavanSectionBackground seed={7} blur={89}>
+      <VrindavanSectionBackground seed={7}>
         <div className="mt-10">
           <Contact key={formKey} />
         </div>

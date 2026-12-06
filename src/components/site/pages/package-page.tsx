@@ -77,7 +77,7 @@ export function PackagePage() {
         badge="Yatra Packages"
         image="/sites/govardhan.webp"
       />
-      <VrindavanSectionBackground seed={1} blur={88}>
+      <VrindavanSectionBackground seed={1}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
 
         {/* Scrollable tabs */}

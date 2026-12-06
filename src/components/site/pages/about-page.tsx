@@ -56,7 +56,7 @@ export function AboutPage() {
         badge="About Us"
         image="/sites/radha-rani.jpg"
       />
-      <VrindavanSectionBackground seed={5} blur={87}>
+      <VrindavanSectionBackground seed={5}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
 
         {/* Story + Stats */}
