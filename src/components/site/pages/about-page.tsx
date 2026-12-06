@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/site/count-up";
 import { OmIcon } from "@/components/site/om-icon";
 import { PageHero } from "@/components/site/page-hero";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 import { aboutPoints, whyChooseUs, faqs, faqCategories } from "@/lib/site-data";
 import { siteConfig } from "@/lib/site-config";
 import { usePageStore } from "@/lib/page-store";
@@ -55,6 +56,7 @@ export function AboutPage() {
         badge="About Us"
         image="/sites/radha-rani.jpg"
       />
+      <VrindavanSectionBackground seed={5} blur={87}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
 
         {/* Story + Stats */}
@@ -198,6 +200,7 @@ export function AboutPage() {
           </AnimatePresence>
         </div>
       </div>
+      </VrindavanSectionBackground>
     </div>
   );
 }

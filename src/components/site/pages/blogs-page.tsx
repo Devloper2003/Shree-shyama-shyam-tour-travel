@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { usePageStore } from "@/lib/page-store";
 import { staticBlogPosts, type StaticBlogPost } from "@/lib/blog-data";
 import { PageHero } from "@/components/site/page-hero";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 
 type BlogPost = {
   id: string;
@@ -164,6 +165,7 @@ export function BlogsPage() {
         badge="Blog"
         image="/sites/seva-kunj.jpg"
       />
+      <VrindavanSectionBackground seed={4} blur={88}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
 
         {/* Category filter */}
@@ -251,6 +253,7 @@ export function BlogsPage() {
           </Button>
         </div>
       </div>
+      </VrindavanSectionBackground>
     </div>
   );
 }

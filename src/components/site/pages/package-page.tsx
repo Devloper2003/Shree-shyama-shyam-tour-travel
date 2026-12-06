@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { ScrollableTabs } from "@/components/site/scrollable-tabs";
 import { PageHero } from "@/components/site/page-hero";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 import { yatraPackages, type YatraPackageCategory } from "@/lib/site-data";
 import { usePageStore } from "@/lib/page-store";
 import { siteConfig, buildTelLink, buildWhatsAppLink } from "@/lib/site-config";
@@ -76,6 +77,7 @@ export function PackagePage() {
         badge="Yatra Packages"
         image="/sites/govardhan.webp"
       />
+      <VrindavanSectionBackground seed={1} blur={88}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
 
         {/* Scrollable tabs */}
@@ -225,6 +227,7 @@ export function PackagePage() {
           </div>
         </div>
       </div>
+      </VrindavanSectionBackground>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { Contact } from "@/components/site/contact";
 import { PageHero } from "@/components/site/page-hero";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 import { usePageStore } from "@/lib/page-store";
 
 export function ContactPage() {
@@ -22,9 +23,11 @@ export function ContactPage() {
         badge="Book Your Yatra"
         image="/sites/vishram-ghat.jpg"
       />
-      <div className="mt-10">
-        <Contact key={formKey} />
-      </div>
+      <VrindavanSectionBackground seed={7} blur={89}>
+        <div className="mt-10">
+          <Contact key={formKey} />
+        </div>
+      </VrindavanSectionBackground>
     </div>
   );
 }

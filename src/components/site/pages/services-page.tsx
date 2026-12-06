@@ -7,6 +7,7 @@ import { Routes } from "@/components/site/routes";
 import { FareCalculator } from "@/components/site/fare-calculator";
 import { Fleet } from "@/components/site/fleet";
 import { PageHero } from "@/components/site/page-hero";
+import { VrindavanSectionBackground } from "@/components/site/section-background";
 
 export function ServicesPage() {
   return (
@@ -18,14 +19,16 @@ export function ServicesPage() {
         badge="Our Services"
         image="/sites/banke-bihari.jpg"
       />
-      <div className="mt-10">
-        <SacredSites />
-        <Coverage />
-        <AuspiciousDates />
-        <Routes />
-        <FareCalculator />
-        <Fleet />
-      </div>
+      <VrindavanSectionBackground seed={2} blur={87}>
+        <div className="mt-10">
+          <SacredSites />
+          <Coverage />
+          <AuspiciousDates />
+          <Routes />
+          <FareCalculator />
+          <Fleet />
+        </div>
+      </VrindavanSectionBackground>
     </div>
   );
 }
