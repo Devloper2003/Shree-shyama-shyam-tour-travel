@@ -41,7 +41,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <img
               src="/logo.png"
-              alt="Sri Shyama Tour & Travels logo"
+              alt="Shree Shyam Tour & Travels logo"
               className="h-24 w-auto object-contain mb-4 rounded-lg bg-white/95 p-2"
             />
             <p className="text-sm text-white/70 leading-relaxed">

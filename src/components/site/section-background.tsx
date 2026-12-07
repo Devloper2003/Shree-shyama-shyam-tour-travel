@@ -42,6 +42,7 @@ const vrindavanImages = [
   "/sites/nand-bhavan.jpg",
   "/sites/vishram-ghat.jpg",
   "/sites/govardhan.webp",
+  "/sites/radha-rani-barsana.webp",
 ];
 
 export function SectionBackground({

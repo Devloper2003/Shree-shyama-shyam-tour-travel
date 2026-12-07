@@ -31,16 +31,16 @@ const ogImage = `${siteUrl}${siteConfig.seo.ogImage}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sri Shyama Tour & Travels | Mathura Vrindavan Braj Yatra & Pilgrimage Tours",
-    template: "%s | Sri Shyama Tour & Travels",
+    default: "Shree Shyam Tour & Travels | Mathura Vrindavan Braj Yatra & Pilgrimage Tours",
+    template: "%s | Shree Shyam Tour & Travels",
   },
   description:
-    "Book sacred Braj Yatra with Sri Shyama Tour & Travels, Vrindavan. 2N/3D, 3N/4D with Agra, 84 Kos Yatra, 6N/7D custom packages. Pickup from Delhi & Agra. 25,000+ pilgrims served. Call +91 83197 10872.",
+    "Book sacred Braj Yatra with Shree Shyam Tour & Travels, Vrindavan. 2N/3D, 3N/4D with Agra, 84 Kos Yatra, 6N/7D custom packages. Pickup from Delhi & Agra. 25,000+ pilgrims served. Call +91 83197 10872.",
   keywords: [
     "Braj Yatra",
     "Brij Yatra",
     "Mathura Vrindavan tour",
-    "Sri Shyama Tour Travels",
+    "Shree Shyam Tour Travels",
     "Krishna Janmabhoomi darshan",
     "Banke Bihari temple",
     "Govardhan Parikrama",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Sri Shyama Tour & Travels | Mathura Vrindavan Braj Yatra",
+    title: "Shree Shyam Tour & Travels | Mathura Vrindavan Braj Yatra",
     description:
       "Sacred Braj Yatra pilgrimage tours — Mathura, Vrindavan, Gokul, Barsana, Nandgaon, Govardhan. 2N/3D to 6N/7D packages with verified drivers and local guides. Call +91 83197 10872.",
     siteName: siteConfig.name,
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sri Shyama Tour & Travels | Braj Yatra",
+    title: "Shree Shyam Tour & Travels | Braj Yatra",
     description: "Mathura Vrindavan Braj Yatra pilgrimage tours across the holy Braj Mandala.",
     images: [ogImage],
     creator: siteConfig.seo.twitterHandle || undefined,

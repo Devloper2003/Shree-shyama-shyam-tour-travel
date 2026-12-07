@@ -11,11 +11,11 @@
 
 export const siteConfig = {
   // ---- Business identity ----
-  name: "Sri Shyama Tour & Travels",
-  legalName: "Sri Shyama Tour & Travels, Mathura Vrindavan",
-  shortName: "Sri Shyama Travels",
+  name: "Shree Shyam Tour & Travels",
+  legalName: "Shree Shyam Tour & Travels, Mathura Vrindavan",
+  shortName: "Shree Shyam Travels",
   tagline: "Mathura Vrindavan Braj Yatra & Pilgrimage Tours",
-  sanskritTagline: "श्री श्यामा टूर एंड ट्रैवल्स",
+  sanskritTagline: "श्री श्याम टूर एंड ट्रैवल्स",
   establishedYear: 2015,
   experienceYears: 10,
 
@@ -34,7 +34,7 @@ export const siteConfig = {
 
   // Office address — Mathura/Vrindavan (heart of Braj)
   address: {
-    line1: "Sri Shyama Tour & Travels",
+    line1: "Shree Shyam Tour & Travels",
     line2: "Near Banke Bihari Temple, Krishna Nagar",
     city: "Vrindavan",
     state: "Uttar Pradesh",

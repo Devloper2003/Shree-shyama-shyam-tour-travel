@@ -39,7 +39,7 @@ export function HomePage() {
       {/* Package preview — links to Package page */}
       <VrindavanSectionBackground
         ariaLabelledby="home-packages-heading"
-        seed={0}
+        seed={12}
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">

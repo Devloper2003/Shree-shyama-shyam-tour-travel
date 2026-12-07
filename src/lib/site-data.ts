@@ -651,7 +651,7 @@ export const aboutPoints = [
   {
     heading: "Our Story",
     body:
-      "Sri Shyama Tour & Travels was founded in 2015 in Mathura — the heart of Braj — with a single sedan and a devotee's love for sharing the sacred land of Krishna. Our founder, born and raised in Vrindavan, saw that pilgrims often struggled with unreliable transport and guides who didn't understand the spiritual significance of each site. Over 10 years, we have served 25,000+ devotees and grown into Braj's most trusted yatra partner.",
+      "Shree Shyam Tour & Travels was founded in 2015 in Mathura — the heart of Braj — with a single sedan and a devotee's love for sharing the sacred land of Krishna. Our founder, born and raised in Vrindavan, saw that pilgrims often struggled with unreliable transport and guides who didn't understand the spiritual significance of each site. Over 10 years, we have served 25,000+ devotees and grown into Braj's most trusted yatra partner.",
   },
   {
     heading: "Our Mission",

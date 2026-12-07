@@ -61,14 +61,14 @@ export function Header() {
           >
             <img
               src="/logo.png"
-              alt="Sri Shyama Tour & Travels logo"
+              alt="Shree Shyam Tour & Travels logo"
               className="h-10 sm:h-12 w-auto object-contain shrink-0"
               width={40}
               height={40}
             />
             <div className="hidden sm:block min-w-0">
               <p className="text-sm font-bold leading-tight text-foreground truncate">
-                Sri Shyama Travels
+                Shree Shyam Travels
               </p>
               <p className="text-[10px] text-muted-foreground leading-tight">
                 Tour & Travels • Mathura Vrindavan
