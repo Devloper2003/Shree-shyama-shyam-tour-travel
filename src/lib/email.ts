@@ -14,7 +14,7 @@ import { Resend } from "resend";
  * This only sends to the email address associated with your Resend account.
  *
  * For production: verify your domain at https://resend.com/domains
- * and use an email from your verified domain (e.g., noreply@shrishyamashyamtravels.in)
+ * and use an email from your verified domain (e.g., noreply@shreeshyamtourandtravel.com)
  */
 
 type EnquiryEmailData = {
@@ -50,9 +50,12 @@ export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<boolean>
   }
 
   const notifyEmail = process.env.ENQUIRY_NOTIFY_EMAIL || "shrishyamtourtravel05@gmail.com";
-  // IMPORTANT: Use "onboarding@resend.dev" until your domain is verified on Resend.
+  // Domain: shreeshyamtourandtravel.com
+  // IMPORTANT: Until your domain is verified on Resend, use "onboarding@resend.dev".
   // This only sends to the email you signed up with on Resend.
-  // After domain verification, change to "Shree Shyam Travels <noreply@yourdomain.in>"
+  // After verifying shreeshyamtourandtravel.com at https://resend.com/domains,
+  // change RESEND_FROM_EMAIL env var to:
+  //   "Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>"
   const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <onboarding@resend.dev>";
 
   try {
