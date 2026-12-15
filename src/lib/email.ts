@@ -49,7 +49,10 @@ export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<boolean>
     return false;
   }
 
-  const notifyEmail = process.env.ENQUIRY_NOTIFY_EMAIL || "bookings@shrishyamashyamtravels.in";
+  const notifyEmail = process.env.ENQUIRY_NOTIFY_EMAIL || "shrishyamtourtravel05@gmail.com";
+  // IMPORTANT: Use "onboarding@resend.dev" until your domain is verified on Resend.
+  // This only sends to the email you signed up with on Resend.
+  // After domain verification, change to "Shree Shyam Travels <noreply@yourdomain.in>"
   const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <onboarding@resend.dev>";
 
   try {
