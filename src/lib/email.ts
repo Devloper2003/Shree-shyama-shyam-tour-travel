@@ -51,13 +51,12 @@ export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<boolean>
 
   // Main booking email — all enquiry notifications go here
   const notifyEmail = process.env.ENQUIRY_NOTIFY_EMAIL || "booking@shreeshyamtourandtravel.com";
+  // Official domain email — sends FROM our verified domain
   // Domain: shreeshyamtourandtravel.com
-  // IMPORTANT: Until your domain is verified on Resend, use "onboarding@resend.dev".
-  // This only sends to the email you signed up with on Resend.
-  // After verifying shreeshyamtourandtravel.com at https://resend.com/domains,
-  // set RESEND_FROM_EMAIL env var to:
-  //   "Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>"
-  const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <onboarding@resend.dev>";
+  // REQUIRES: domain verification at https://resend.com/domains
+  // If domain is NOT verified, set RESEND_FROM_EMAIL env var to:
+  //   "Shree Shyam Travels <onboarding@resend.dev>" (testing only)
+  const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>";
 
   try {
     const resend = new Resend(apiKey);
