@@ -30,7 +30,7 @@ export const siteConfig = {
   whatsappDisplay: "+91 83197 10872",
   whatsappRaw: "918319710872",
 
-  email: "bookings@shreeshyamtourandtravel.com",
+  email: "booking@shreeshyamtourandtravel.com",
 
   // Office address — Mathura/Vrindavan (heart of Braj)
   address: {
