@@ -1,20 +1,22 @@
 import { Resend } from "resend";
 
 /**
- * Email utility for sending enquiry notifications via Resend API.
+ * ============================================================================
+ *  EMAIL UTILITY — Resend API (robust, blocking, with status)
+ * ============================================================================
  *
- * Setup:
- * 1. Sign up at https://resend.com
- * 2. Get your API key from https://resend.com/api-keys
- * 3. Set RESEND_API_KEY in your .env file
- * 4. Set ENQUIRY_NOTIFY_EMAIL (where notifications are sent)
- * 5. Set RESEND_FROM_EMAIL (the sender address — must be a verified domain)
+ * Sends enquiry notification emails via Resend.
+ * - Blocking send (awaits result) so we know if it failed
+ * - Returns detailed status object
+ * - Never throws — failures are returned, not thrown
  *
- * For testing: use "onboarding@resend.dev" as the from email.
- * This only sends to the email address associated with your Resend account.
- *
- * For production: verify your domain at https://resend.com/domains
- * and use an email from your verified domain (e.g., noreply@shreeshyamtourandtravel.com)
+ * CONFIGURATION:
+ *   RESEND_API_KEY     = re_xxx (required)
+ *   RESEND_FROM_EMAIL  = Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>
+ *                        (requires domain verification on Resend)
+ *                        OR: Shree Shyam Travels <onboarding@resend.dev> (testing)
+ *   ENQUIRY_NOTIFY_EMAIL = booking@shreeshyamtourandtravel.com (where to send)
+ * ============================================================================
  */
 
 type EnquiryEmailData = {
@@ -34,38 +36,40 @@ type EnquiryEmailData = {
   source?: string;
 };
 
+export type EmailResult = {
+  sent: boolean;
+  messageId?: string;
+  error?: string;
+  from: string;
+  to: string;
+};
+
 /**
  * Sends an enquiry notification email via Resend.
- * Returns true if email was sent, false if it failed or Resend is not configured.
- * This function never throws — email failures are logged but don't block
- * the enquiry from being saved.
+ * Blocking — waits for Resend API response.
+ * Returns EmailResult with status details.
  */
-export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<boolean> {
+export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<EmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
 
   // If no API key is set, skip email sending gracefully
   if (!apiKey) {
     console.log("[email] RESEND_API_KEY not set — skipping email notification");
-    return false;
+    return {
+      sent: false,
+      error: "RESEND_API_KEY not configured",
+      from: "",
+      to: "",
+    };
   }
 
-  // Main booking email — all enquiry notifications go here
-  // Until domain is verified, emails can only go to the Resend signup email.
-  // After domain verification, change ENQUIRY_NOTIFY_EMAIL env var to:
-  //   booking@shreeshyamtourandtravel.com
   const notifyEmail = process.env.ENQUIRY_NOTIFY_EMAIL || "lunovixstudioofficial@gmail.com";
-  // Until domain is verified on Resend, must use onboarding@resend.dev
-  // This only sends to the email you signed up with on Resend.
-  // After verifying shreeshyamtourandtravel.com at https://resend.com/domains,
-  // set RESEND_FROM_EMAIL env var to:
-  //   "Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>"
-  // and set ENQUIRY_NOTIFY_EMAIL to: booking@shreeshyamtourandtravel.com
   const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <onboarding@resend.dev>";
 
   try {
     const resend = new Resend(apiKey);
 
-    // Build the HTML email content
+    // Build HTML email content
     const rows = [
       `<tr><td style="padding:8px 12px;color:#666;">Name</td><td style="padding:8px 12px;font-weight:bold;">${data.name}</td></tr>`,
       `<tr><td style="padding:8px 12px;color:#666;">Phone</td><td style="padding:8px 12px;font-weight:bold;">${data.phone}</td></tr>`,
@@ -81,7 +85,7 @@ export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<boolean>
       data.notes ? `<tr><td style="padding:8px 12px;color:#666;">Notes</td><td style="padding:8px 12px;">${data.notes}</td></tr>` : "",
     ].filter(Boolean).join("");
 
-    const { error } = await resend.emails.send({
+    const { data: responseData, error } = await resend.emails.send({
       from: fromEmail,
       to: [notifyEmail],
       subject: `Radhe Radhe! New Yatra Enquiry — ${data.name}`,
@@ -118,13 +122,28 @@ export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<boolean>
 
     if (error) {
       console.error("[email] Resend error:", error);
-      return false;
+      return {
+        sent: false,
+        error: `Resend: ${error.name} — ${error.message}`,
+        from: fromEmail,
+        to: notifyEmail,
+      };
     }
 
-    console.log("[email] Enquiry notification sent to:", notifyEmail);
-    return true;
-  } catch (err) {
+    console.log("[email] ✅ Enquiry notification sent! Message ID:", responseData?.id, "To:", notifyEmail);
+    return {
+      sent: true,
+      messageId: responseData?.id,
+      from: fromEmail,
+      to: notifyEmail,
+    };
+  } catch (err: any) {
     console.error("[email] Failed to send enquiry email:", err);
-    return false;
+    return {
+      sent: false,
+      error: err?.message || "Unknown email error",
+      from: process.env.RESEND_FROM_EMAIL || "",
+      to: process.env.ENQUIRY_NOTIFY_EMAIL || "",
+    };
   }
 }

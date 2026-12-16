@@ -9,15 +9,15 @@ import { sendEnquiryEmail } from "@/lib/email";
  *
  * Receives a Braj Yatra booking/enquiry submission from the website's contact
  * form, the popular-route "Book this route" buttons, or the fare calculator's
- * "Book this fare" button. Persists the enquiry to the SQLite database so the
- * business always has a record, then returns three deep links so the customer
- * can also push the same enquiry to WhatsApp, Email, or Phone in one click —
- * guaranteeing the enquiry actually reaches the business even if email
- * delivery is delayed.
+ * "Book this fare" button. Persists the enquiry to the database, sends an email
+ * notification via Resend (blocking — waits for result), then returns deep links
+ * so the customer can also push the same enquiry to WhatsApp, Email, or Phone.
  *
  * Request body (JSON):
  *   name, phone, email?, pickup, drop, yatraPackage?, vehicleType?,
  *   tripType?, pickupDate?, pickupTime?, passengers?, notes?, source?
+ *
+ * Response: { ok, enquiryId, emailSent, emailError?, whatsapp, phone, email }
  */
 export async function POST(req: NextRequest) {
   try {
@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // Save enquiry to database
     const enquiry = await db.enquiry.create({
       data: {
         name: String(body.name).trim().slice(0, 120),
@@ -53,8 +54,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Compose the message that will be sent via WhatsApp / email so the
-    // business owner instantly sees every detail of the enquiry.
+    // Compose the message for WhatsApp / email
     const lines = [
       `*Radhe Radhe! New Yatra Enquiry — Shree Shyam Tour & Travels*`,
       `*(Coordinator: ${siteConfig.contactPerson})*`,
@@ -79,9 +79,9 @@ export async function POST(req: NextRequest) {
 
     const messageText = lines.join("\n");
 
-    // Send email notification via Resend (non-blocking — enquiry is already saved)
-    // Email is skipped gracefully if RESEND_API_KEY is not set
-    sendEnquiryEmail({
+    // Send email notification via Resend — BLOCKING (await result)
+    // This way we know if email was sent or failed
+    const emailResult = await sendEnquiryEmail({
       enquiryId: enquiry.id,
       name: enquiry.name,
       phone: enquiry.phone,
@@ -96,28 +96,45 @@ export async function POST(req: NextRequest) {
       passengers: enquiry.passengers,
       notes: enquiry.notes,
       source: enquiry.source,
-    }).catch((err) => {
-      // Email failure should not affect the API response
-      console.error("[/api/enquiries] email send error:", err);
     });
 
     return NextResponse.json({
       ok: true,
       enquiryId: enquiry.id,
+      emailSent: emailResult.sent,
+      emailMessageId: emailResult.messageId,
+      emailError: emailResult.error,
+      emailFrom: emailResult.from,
+      emailTo: emailResult.to,
       whatsapp: buildWhatsAppLink(messageText),
       phone: buildTelLink(),
       email: buildMailtoLink(`New Braj Yatra Enquiry — ${enquiry.name}`, messageText),
       messagePreview: messageText,
     });
-  } catch (err) {
+  } catch (err: any) {
     console.error("[/api/enquiries] error:", err);
     return NextResponse.json(
-      { ok: false, error: "Failed to submit enquiry. Please try again or call us directly." },
+      { ok: false, error: err?.message || "Failed to submit enquiry." },
       { status: 500 }
     );
   }
 }
 
+/**
+ * GET /api/enquiries
+ * Returns endpoint status + email config check.
+ */
 export async function GET() {
-  return NextResponse.json({ ok: true, message: "Enquiries endpoint is live. Use POST." });
+  const hasApiKey = !!process.env.RESEND_API_KEY;
+  const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <onboarding@resend.dev>";
+  const notifyEmail = process.env.ENQUIRY_NOTIFY_EMAIL || "lunovixstudioofficial@gmail.com";
+
+  return NextResponse.json({
+    ok: true,
+    message: "Enquiries endpoint is live. Use POST to submit an enquiry.",
+    emailConfigured: hasApiKey,
+    fromEmail,
+    notifyEmail,
+    domainVerified: !fromEmail.includes("onboarding@resend.dev"),
+  });
 }
