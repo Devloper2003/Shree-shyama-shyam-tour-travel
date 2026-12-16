@@ -5,10 +5,8 @@ import { sendEnquiryEmail } from "@/lib/email";
 /**
  * GET /api/test-email
  *
- * Quick test endpoint — sends a test email and returns the result.
- * Use this to verify Resend is working without submitting a full enquiry.
- *
- * Usage: visit /api/test-email in your browser
+ * Test endpoint — sends both customer + owner test emails.
+ * Visit this URL in your browser to test the email system.
  */
 export async function GET() {
   const result = await sendEnquiryEmail({
@@ -28,15 +26,28 @@ export async function GET() {
     source: "test-endpoint",
   });
 
+  const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>";
+  const isTesting = fromEmail.includes("onboarding@resend.dev");
+
   return NextResponse.json({
     ok: true,
     timestamp: new Date().toISOString(),
-    emailResult: result,
     config: {
       apiKeySet: !!process.env.RESEND_API_KEY,
-      fromEmail: process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <onboarding@resend.dev> (default)",
-      notifyEmail: process.env.ENQUIRY_NOTIFY_EMAIL || "lunovixstudioofficial@gmail.com (default)",
-      domainVerified: !(process.env.RESEND_FROM_EMAIL || "").includes("onboarding@resend.dev"),
+      fromEmail,
+      ownerEmail: process.env.OWNER_NOTIFY_EMAIL || process.env.ENQUIRY_NOTIFY_EMAIL || "booking@shreeshyamtourandtravel.com",
+      domainVerified: !isTesting,
+      testingMode: isTesting,
+    },
+    emails: {
+      customer: result.customer,
+      owner: result.owner,
+    },
+    summary: {
+      customerEmailSent: result.customer.sent,
+      ownerEmailSent: result.owner.sent,
+      customerError: result.customer.error,
+      ownerError: result.owner.error,
     },
   });
 }

@@ -7,17 +7,15 @@ import { sendEnquiryEmail } from "@/lib/email";
 /**
  * POST /api/enquiries
  *
- * Receives a Braj Yatra booking/enquiry submission from the website's contact
- * form, the popular-route "Book this route" buttons, or the fare calculator's
- * "Book this fare" button. Persists the enquiry to the database, sends an email
- * notification via Resend (blocking — waits for result), then returns deep links
- * so the customer can also push the same enquiry to WhatsApp, Email, or Phone.
+ * Receives a Braj Yatra booking/enquiry submission. Saves to database,
+ * then sends TWO emails via Resend:
+ *   1. Customer email — confirmation to customer's email (if provided)
+ *   2. Owner email — notification to booking@shreeshyamtourandtravel.com
  *
- * Request body (JSON):
- *   name, phone, email?, pickup, drop, yatraPackage?, vehicleType?,
- *   tripType?, pickupDate?, pickupTime?, passengers?, notes?, source?
+ * Both emails are sent from noreply@shreeshyamtourandtravel.com (after
+ * domain verification on Resend).
  *
- * Response: { ok, enquiryId, emailSent, emailError?, whatsapp, phone, email }
+ * Response: { ok, enquiryId, customerEmail, ownerEmail, whatsapp, phone, email }
  */
 export async function POST(req: NextRequest) {
   try {
@@ -54,7 +52,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Compose the message for WhatsApp / email
+    // Compose the message for WhatsApp / email links
     const lines = [
       `*Radhe Radhe! New Yatra Enquiry — Shree Shyam Tour & Travels*`,
       `*(Coordinator: ${siteConfig.contactPerson})*`,
@@ -79,8 +77,7 @@ export async function POST(req: NextRequest) {
 
     const messageText = lines.join("\n");
 
-    // Send email notification via Resend — BLOCKING (await result)
-    // This way we know if email was sent or failed
+    // Send BOTH emails (customer + owner) — blocking, waits for both
     const emailResult = await sendEnquiryEmail({
       enquiryId: enquiry.id,
       name: enquiry.name,
@@ -101,11 +98,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ok: true,
       enquiryId: enquiry.id,
-      emailSent: emailResult.sent,
-      emailMessageId: emailResult.messageId,
-      emailError: emailResult.error,
-      emailFrom: emailResult.from,
-      emailTo: emailResult.to,
+      emails: {
+        customer: {
+          sent: emailResult.customer.sent,
+          to: emailResult.customer.to,
+          messageId: emailResult.customer.messageId,
+          error: emailResult.customer.error,
+        },
+        owner: {
+          sent: emailResult.owner.sent,
+          to: emailResult.owner.to,
+          messageId: emailResult.owner.messageId,
+          error: emailResult.owner.error,
+        },
+      },
       whatsapp: buildWhatsAppLink(messageText),
       phone: buildTelLink(),
       email: buildMailtoLink(`New Braj Yatra Enquiry — ${enquiry.name}`, messageText),
@@ -126,15 +132,22 @@ export async function POST(req: NextRequest) {
  */
 export async function GET() {
   const hasApiKey = !!process.env.RESEND_API_KEY;
-  const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <onboarding@resend.dev>";
-  const notifyEmail = process.env.ENQUIRY_NOTIFY_EMAIL || "lunovixstudioofficial@gmail.com";
+  const fromEmail = process.env.RESEND_FROM_EMAIL || "Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>";
+  const ownerEmail = process.env.OWNER_NOTIFY_EMAIL || process.env.ENQUIRY_NOTIFY_EMAIL || "booking@shreeshyamtourandtravel.com";
+  const isTesting = fromEmail.includes("onboarding@resend.dev");
 
   return NextResponse.json({
     ok: true,
     message: "Enquiries endpoint is live. Use POST to submit an enquiry.",
-    emailConfigured: hasApiKey,
-    fromEmail,
-    notifyEmail,
-    domainVerified: !fromEmail.includes("onboarding@resend.dev"),
+    emailConfig: {
+      apiKeySet: hasApiKey,
+      fromEmail,
+      ownerEmail,
+      domainVerified: !isTesting,
+      testingMode: isTesting,
+      note: isTesting
+        ? "Testing mode — emails only go to Resend signup email. Verify domain to send to booking@shreeshyamtourandtravel.com and customers."
+        : "Production mode — emails sent from noreply@shreeshyamtourandtravel.com to booking@shreeshyamtourandtravel.com and customers.",
+    },
   });
 }
