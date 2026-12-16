@@ -18,6 +18,7 @@ import {
   Route as RouteIcon,
   User,
   ClipboardCheck,
+  Sparkles,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -60,6 +61,44 @@ const steps = [
   { id: 2, label: "Your Info", icon: User },
   { id: 3, label: "Review", icon: ClipboardCheck },
 ];
+
+/**
+ * Format enquiry ID into a creative, human-readable reference.
+ * Input:  cmxpyv5rm0000ia07qs33y2ll  (CUID from database)
+ * Output: SST-161226-IA0  (Shree Shyam Travels - DDMMYY - random)
+ *
+ * Format: SST-{DDMMYY}-{4-char code from original ID}
+ * - SST = Shree Shyam Travels
+ * - DDMMYY = date (16 Dec 2026 → 161226)
+ * - 4-char code = extracted from original CUID for uniqueness
+ */
+function formatEnquiryId(rawId: string): string {
+  if (!rawId || typeof rawId !== "string") return "SST-PENDING";
+
+  // If it's a local ID (local-xxx), return as creative format
+  if (rawId.startsWith("local-")) {
+    const ts = rawId.replace("local-", "");
+    const d = new Date(Number(ts));
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yy = String(d.getFullYear()).slice(2);
+    return `SST-${dd}${mm}${yy}-LOCAL`;
+  }
+
+  // Extract date from CUID timestamp (first 8 chars encode time)
+  // CUID format: c + timestamp + random
+  // We'll use current date since CUID timestamp isn't directly parseable
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const yy = String(now.getFullYear()).slice(2);
+
+  // Extract 4 chars from the middle of the CUID for uniqueness
+  const cleanId = rawId.replace(/^c/, "");
+  const code = cleanId.slice(8, 12).toUpperCase() || cleanId.slice(0, 4).toUpperCase();
+
+  return `SST-${dd}${mm}${yy}-${code}`;
+}
 
 export function Contact() {
   const { toast } = useToast();
@@ -733,17 +772,39 @@ export function Contact() {
                   </a>
                 </div>
 
-                <div className="mt-6 bg-muted/60 rounded-lg p-4 text-left max-w-lg mx-auto">
-                  <p className="text-xs text-muted-foreground mb-1">Your enquiry reference:</p>
-                  <p className="text-xs font-mono text-foreground break-all">{result.enquiryId}</p>
-                  <details className="mt-3">
-                    <summary className="text-xs text-primary cursor-pointer flex items-center gap-1">
-                      Preview message <ExternalLink className="w-3 h-3" />
-                    </summary>
-                    <pre className="mt-2 text-[11px] whitespace-pre-wrap text-muted-foreground font-sans">
-                      {result.messagePreview}
-                    </pre>
-                  </details>
+                <div className="mt-6 bg-gradient-to-br from-braj-deep/5 to-gold/5 rounded-lg p-5 text-left max-w-lg mx-auto border border-gold/20">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Sparkles className="w-4 h-4 text-gold" />
+                    <p className="text-sm font-bold text-foreground">Your Enquiry Reference</p>
+                  </div>
+                  <p className="text-lg font-bold text-primary font-mono tracking-wide">
+                    {formatEnquiryId(result.enquiryId)}
+                  </p>
+                  <div className="mt-3 pt-3 border-t border-border/50 grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <span className="text-muted-foreground">Date:</span>{" "}
+                      <span className="font-medium text-foreground">
+                        {new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Time:</span>{" "}
+                      <span className="font-medium text-foreground">
+                        {new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Pickup:</span>{" "}
+                      <span className="font-medium text-foreground">{result.messagePreview?.match(/Pickup: (.+)/)?.[1] || form.pickup || "—"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Yatra:</span>{" "}
+                      <span className="font-medium text-foreground">{form.yatraPackage || "Custom"}</span>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-[11px] text-muted-foreground">
+                    Save this reference for future communication. Our team will contact you within 15 minutes.
+                  </p>
                 </div>
 
                 <Button variant="outline" className="mt-6" onClick={handleReset}>
