@@ -24,6 +24,13 @@
   ],
   "observability": {
     "enabled": true
+  },
+  // Safety net for CI: `wrangler deploy` runs this before deploying, so even
+  // if the dashboard "Build command" is wrong/empty, a deploy always produces
+  // .open-next. The dashboard build command should still ideally be:
+  //   npx opennextjs-cloudflare build
+  "build": {
+    "command": "npx opennextjs-cloudflare build"
   }
   // Runtime secrets/env vars — set these once in the Cloudflare dashboard
   // (Workers → Settings → Variables and Secrets) or via `wrangler secret put`:
