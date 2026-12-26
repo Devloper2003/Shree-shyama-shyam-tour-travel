@@ -1,3 +1,9 @@
+// Standard import — with driverAdapters preview feature this uses the WASM
+// query compiler. The `async_hooks` module it references is provided natively
+// by Cloudflare's nodejs_compat v2 (compatibility_date >= 2024-09-23).
+// NOTE: do NOT switch to "@prisma/client/edge" — Prisma 6+ rejects the
+// `adapter` option when imported via the /edge endpoint
+// (PrismaClientValidationError).
 import { PrismaClient } from "@prisma/client";
 import { PrismaNeonHTTP } from "@prisma/adapter-neon";
 

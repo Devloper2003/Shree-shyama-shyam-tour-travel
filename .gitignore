@@ -60,3 +60,7 @@ prompt
 server.log
 # Skills directory
 /skills/
+# Cloudflare build outputs & local dev secrets
+.open-next
+.dev.vars
+.wrangler

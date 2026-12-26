@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // No output: "standalone" — Cloudflare uses @cloudflare/next-on-pages adapter
-  // Vercel handles output automatically without this setting
+  // No output: "standalone" — Cloudflare uses the @opennextjs/cloudflare
+  // adapter (`npx opennextjs-cloudflare build`); Vercel handles output automatically
   async rewrites() {
     return [
       {

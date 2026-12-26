@@ -1,161 +1,123 @@
-# Cloudflare Pages Deployment Guide
+# Cloudflare Workers Deployment Guide (OpenNext)
 
-## ⚠️ Important: Database Change Required
+This project is now a **Cloudflare Workers** project. It deploys the full
+Next.js app (pages + API routes) as a single Worker using the official
+[`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare) adapter.
 
-Your app currently uses **SQLite** (local file). Cloudflare Pages runs on **edge workers** which do NOT have filesystem access. You MUST switch to a cloud database.
-
-### Option A: Turso (Recommended — Easiest with Prisma)
-
-Turso provides SQLite over HTTP — works perfectly with Prisma on Cloudflare edge.
-
-1. **Sign up** at [turso.tech](https://turso.tech) (free: 500 databases, 9GB)
-2. **Create database**:
-   ```bash
-   # Install Turso CLI
-   curl -sSfL https://get.turso.tech | bash
-
-   # Login
-   tursocl login
-
-   # Create database
-   tursocl db create braj-yatra
-
-   # Get connection string
-   tursocl db show braj-yatra --url
-   # Output: libsql://braj-yatra-xxxx.turso.io
-   ```
-3. **Set environment variable** in Cloudflare dashboard:
-   ```
-   DATABASE_URL=libsql://braj-yatra-xxxx.turso.io?authToken=your-token
-   ```
-4. **Push schema** to Turso (run locally):
-   ```bash
-   DATABASE_URL="libsql://braj-yatra-xxxx.turso.io?authToken=your-token" bun run db:push
-   ```
-5. No code changes needed — Prisma works with Turso out of the box!
-
-### Option B: Cloudflare D1 (Native, Free)
-
-More complex — requires rewriting database queries (Prisma doesn't fully support D1 yet).
+**Live URL:** https://shree-shyama-shyam-tour-travel.lunovixstudioofficial.workers.dev
 
 ---
 
-## Deployment Steps (Cloudflare Pages)
+## Architecture
 
-### Step 1: Push code to GitHub
-Make sure your latest code is pushed to GitHub.
+| Piece | What it does |
+|---|---|
+| `wrangler.jsonc` | Workers config — `main: .open-next/worker.js`, `nodejs_compat`, compat date `2024-09-23` |
+| `open-next.config.ts` | OpenNext adapter config (default, no R2 cache needed) |
+| `src/lib/db.ts` | Prisma + `PrismaNeonHTTP` driver adapter — talks to Neon PostgreSQL over HTTP (no TCP), works on Workers |
+| `src/lib/password.ts` | `bcryptjs` (pure JS) — no native module, safe on Workers |
 
-### Step 2: Create Cloudflare Pages project
+Runtime env vars (set in Cloudflare dashboard, **not** committed to git):
 
-1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages**
-2. Click **Create application** → **Pages** → **Connect to Git**
-3. Select your GitHub repo: `Devloper2003/Shree-shyama-shyam-tour-travel`
-4. Click **Begin setup**
+```
+DATABASE_URL        = postgresql://neondb_owner:...@ep-long-butterfly-...-pooler...neon.tech/neondb?sslmode=require
+RESEND_API_KEY      = re_...
+RESEND_FROM_EMAIL   = Shree Shyam Travels <noreply@shreeshyamtourandtravel.com>
+OWNER_NOTIFY_EMAIL  = booking@shreeshyamtourandtravel.com
+```
 
-### Step 3: Configure build settings
+---
+
+## Build & Deploy
+
+### Via Cloudflare dashboard (Workers Builds — connected to GitHub)
+
+In the Worker → **Settings** → **Build** (or the deploy configuration screen):
 
 | Setting | Value |
-|---------|-------|
-| **Project name** | `shri-shyama-shyam-travels` |
-| **Production branch** | `main` |
-| **Framework preset** | `None` (custom) |
-| **Build command** | `npx @cloudflare/next-on-pages@1` |
-| **Build output directory** | `.vercel/output/static` |
-| **Root directory** | (leave blank) |
+|---|---|
+| **Build command** | `npx opennextjs-cloudflare build` |
+| **Deploy command** | `npx opennextjs-cloudflare deploy` |
+| **Root directory** | (leave empty) |
+| **Branch** | `main` |
 
-### Step 4: Set Environment Variables
+Every push to `main` rebuilds and deploys automatically.
 
-In the **Environment variables** section, add:
+### Via CLI (manual)
 
-| Variable | Value |
-|----------|-------|
-| `DATABASE_URL` | `libsql://braj-yatra-xxxx.turso.io?authToken=your-token` (from Turso) |
-| `ADMIN_DEFAULT_PASSWORD` | `vithika2026` (or your custom password) |
-| `NEXT_PUBLIC_ON_CLOUDFLARE` | `1` |
-| `RESEND_API_KEY` | `re_xxxxxxxx` (if using email notifications) |
-| `ENQUIRY_NOTIFY_EMAIL` | `bookings@shrishyamashyamtravels.in` |
-| `RESEND_FROM_EMAIL` | `onboarding@resend.dev` (testing) or verified domain email |
+```bash
+npm install
+npx opennextjs-cloudflare build   # next build + OpenNext bundling
+npx opennextjs-cloudflare deploy  # wrangler deploy
+```
 
-### Step 5: Set Compatibility Flags
+Or shorter with the repo scripts:
 
-In **Settings** → **Functions** → **Compatibility flags**:
-- Add: `nodejs_compat`
-- Compatibility date: `2024-09-01`
+```bash
+npm run build:cloudflare
+npm run deploy:cloudflare
+```
 
-### Step 6: Deploy
+### Local preview (before deploying)
 
-Click **Save and Deploy**. First build takes 5-10 minutes.
+```bash
+npm run build:cloudflare
+npm run preview:cloudflare     # wrangler dev — runs workerd locally
+```
 
-### Step 7: Custom Domain (optional)
+Local env vars for preview go in `.dev.vars` (git-ignored):
 
-1. Go to **Custom domains** → **Set up a domain**
-2. Enter: `shrishyamashyamtravels.in`
-3. Cloudflare will automatically configure DNS (if domain is on Cloudflare)
+```
+DATABASE_URL=postgresql://...
+RESEND_API_KEY=re_...
+```
 
 ---
 
-## Alternative: Deploy via Wrangler CLI
+## Important technical notes (why things are set this way)
 
-If you prefer command line:
-
-```bash
-# Install Wrangler
-npm install -g wrangler
-
-# Login to Cloudflare
-wrangler login
-
-# Build for Cloudflare
-npx @cloudflare/next-on-pages@1
-
-# Deploy
-wrangler pages deploy .vercel/output/static --project-name=shri-shyama-shyam-travels
-```
+1. **`compatibility_date = "2024-09-23"`** — enables `nodejs_compat` v2.
+   The Next.js bundle imports `async_hooks`; with older dates API routes
+   crash at runtime with `Error: No such module "async_hooks"`.
+2. **No `runtime = "edge"` in API routes** — OpenNext requires API routes to
+   use the default Node.js runtime. Prisma works here because the
+   `driverAdapters` preview feature switches the query engine to WASM, which
+   runs inside workerd.
+3. **Do NOT import `PrismaClient` from `@prisma/client/edge`** — Prisma 6+
+   rejects the `adapter` option on the `/edge` endpoint
+   (`PrismaClientValidationError`). Standard `@prisma/client` import + adapter
+   is the correct combination.
+4. **Database is unchanged** — same Neon PostgreSQL, same schema, same data.
+   The HTTP driver adapter only changes *how* queries travel (fetch instead
+   of TCP).
+5. **Node version** — Next.js 15.5.31 requires Node.js >= 18.18. Cloudflare
+   Workers Builds default Node is fine.
 
 ---
 
 ## Troubleshooting
 
-### Build fails with Prisma error
-- Ensure `postinstall` script runs (should be automatic)
-- Check that `prisma generate` appears in build log
-- If still failing, try adding `NODE_ENV=production` to env vars
+### Build fails: "cannot use the edge runtime"
+Some API route has `export const runtime = "edge"`. Remove it — OpenNext
+handles the runtime itself.
 
-### Database connection fails
-- Verify Turso URL is correct (includes `?authToken=`)
-- Run `bun run db:push` locally with the Turso URL to create tables
-- Check Turso dashboard for database status
+### Build fails: "Missing entry-point"
+The old Pages-format config (`wrangler.toml` with `pages_build_output_dir`)
+was removed. Make sure `wrangler.jsonc` with `"main": ".open-next/worker.js"`
+is committed, and the dashboard build command is
+`npx opennextjs-cloudflare build` (not `@cloudflare/next-on-pages` — that
+produces a *Pages* bundle, which a Worker cannot deploy).
 
-### API routes return 404
-- Ensure `nodejs_compat` flag is set
-- Check that `.vercel/output/static` directory exists after build
-- Verify `_worker.js` file exists in output directory
+### API routes return 500 "No such module async_hooks"
+Compatibility date is older than `2024-09-23`. It is pinned in
+`wrangler.jsonc` — keep it at `2024-09-23` or newer.
 
-### Images not loading
-- Static images in `public/` should work automatically
-- Uploaded images (blog uploads) won't persist — use cloud storage (R2, S3)
+### Emails not sending
+Check `GET /api/enquiries` on the deployed site — it reports whether
+`RESEND_API_KEY` is configured. Until the domain is verified on Resend,
+set `RESEND_FROM_EMAIL=Shree Shyam Travels <onboarding@resend.dev>` and
+`OWNER_NOTIFY_EMAIL` to the Resend signup email.
 
-### File uploads don't work
-- Cloudflare edge has no filesystem — `/api/upload` won't work
-- Use Cloudflare R2 for file storage:
-  1. Create R2 bucket in Cloudflare dashboard
-  2. Update `/api/upload` route to save to R2 instead of local filesystem
-
----
-
-## ⭐ Recommended: Use Vercel Instead
-
-Vercel is MUCH easier for Next.js apps — no code changes needed:
-
-1. Go to [vercel.com](https://vercel.com) → Import GitHub repo
-2. Set environment variables (DATABASE_URL, etc.)
-3. Click Deploy — done!
-
-Vercel supports:
-- ✅ Next.js natively (no adapter needed)
-- ✅ Prisma with SQLite (or PostgreSQL via Neon)
-- ✅ File uploads (via Vercel Blob)
-- ✅ API routes
-- ✅ Image optimization
-
-**If you still want Cloudflare, follow the steps above.**
+### Custom domain
+Workers → **Settings** → **Domains & Routes** → add
+`shreeshyamtourandtravel.com` (domain must be on Cloudflare DNS).
