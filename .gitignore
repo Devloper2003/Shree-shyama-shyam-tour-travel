@@ -64,3 +64,4 @@ server.log
 .open-next
 .dev.vars
 .wrangler
+download/
