@@ -7,7 +7,7 @@ import "dotenv/config";
 const NEON_URL =
   "postgresql://neondb_owner:npg_IZosQ6mh3WTP@ep-long-butterfly-bezxsieg-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require";
 
-const TEST_ID = "cmy4i6sx70000qd1m1xzf72h8";
+const TEST_ID = process.argv[2] || "cmy4i6sx70000qd1m1xzf72h8";
 
 async function main() {
   const adapter = new PrismaNeonHTTP(NEON_URL, {});
